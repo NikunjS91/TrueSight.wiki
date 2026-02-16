@@ -63,36 +63,13 @@ The research will be validated using the CIFAKE dataset (60,000 real + 60,000 AI
 
 ## Team Members
 
-### Parth Desai
-<img src="https://github.com/user-attachments/assets/41f303b8-ce6e-4805-ad26-dfae9fa35632" width="150" style="border-radius: 50%;" />
-
-**Email:** parth.pb28@gmail.com  
-**GitHub:** [@ParthDesaiiiiii](https://github.com/ParthDesaiiiiii)  
-**Role:** Project Lead / Frontend Developer / UI/UX
-
-### Deepesh Katudia
-**Email:** deepeshkatudia29@gmail.com  
-**GitHub:** [Pending]  
-**Role:** ML/AI Engineer / Model Integration
-
-### Ayush Gehlot
-<img src="https://github.com/user-attachments/assets/0f9a797f-1c36-4ff7-9f69-df1231b74f75" width="150" style="border-radius: 50%;" />
-
-**Email:** ayushgehlot100@gmail.com  
-**GitHub:** [@ayush-05-ggl](https://github.com/ayush-05-ggl)  
-**Role:** Backend Developer / Research
-
-### Manas Mahendra Manker
-**Email:** [Pending]  
-**GitHub:** [Pending]  
-**Role:** Full-Stack Developer / Testing
-
-### Nikunj Shetye
-<img src="https://github.com/user-attachments/assets/d9e29893-8a2b-4267-abd5-f5135feb2074" width="150" style="border-radius: 50%;" />
-
-**Email:** ns96462n@pace.edu  
-**GitHub:** [@NikunjS91](https://github.com/NikunjS91)  
-**Role:** Backend Developer / DevOps
+| Photo | Name | Role | Email | GitHub |
+|-------|------|------|-------|--------|
+| <img src="https://github.com/user-attachments/assets/41f303b8-ce6e-4805-ad26-dfae9fa35632" width="80" style="border-radius: 50%;" /> | **Parth Desai** | Project Lead / Frontend Developer / UI/UX | parth.pb28@gmail.com | [@ParthDesaiiiiii](https://github.com/ParthDesaiiiiii) |
+| - | **Deepesh Katudia** | ML/AI Engineer / Model Integration | deepeshkatudia29@gmail.com | [Pending] |
+| <img src="https://github.com/user-attachments/assets/0f9a797f-1c36-4ff7-9f69-df1231b74f75" width="80" style="border-radius: 50%;" /> | **Ayush Gehlot** | Backend Developer / Research | ayushgehlot100@gmail.com | [@ayush-05-ggl](https://github.com/ayush-05-ggl) |
+| - | **Manas Mahendra Manker** | Full-Stack Developer / Testing | [Pending] | [Pending] |
+| <img src="https://github.com/user-attachments/assets/d9e29893-8a2b-4267-abd5-f5135feb2074" width="80" style="border-radius: 50%;" /> | **Nikunj Shetye** | Backend Developer / DevOps | ns96462n@pace.edu | [@NikunjS91](https://github.com/NikunjS91) |
 
 ---
 
