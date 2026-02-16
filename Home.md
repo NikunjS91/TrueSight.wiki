@@ -64,21 +64,19 @@ The research will be validated using the CIFAKE dataset (60,000 real + 60,000 AI
 ## Team Members
 
 ### Parth Desai
-<img src="https://github.com/user-attachments/assets/0f9a797f-1c36-4ff7-9f69-df1231b74f75" width="150" style="border-radius: 50%;" />
+<img src="https://github.com/user-attachments/assets/41f303b8-ce6e-4805-ad26-dfae9fa35632" width="150" style="border-radius: 50%;" />
 
 **Email:** parth.pb28@gmail.com  
 **GitHub:** [@ParthDesaiiiiii](https://github.com/ParthDesaiiiiii)  
 **Role:** Project Lead / Frontend Developer / UI/UX
 
 ### Deepesh Katudia
-<img src="https://github.com/user-attachments/assets/d9e29893-8a2b-4267-abd5-f5135feb2074" width="150" style="border-radius: 50%;" />
-
 **Email:** deepeshkatudia29@gmail.com  
 **GitHub:** [Pending]  
 **Role:** ML/AI Engineer / Model Integration
 
 ### Ayush Gehlot
-<img src="https://github.com/user-attachments/assets/41f303b8-ce6e-4805-ad26-dfae9fa35632" width="150" style="border-radius: 50%;" />
+<img src="https://github.com/user-attachments/assets/0f9a797f-1c36-4ff7-9f69-df1231b74f75" width="150" style="border-radius: 50%;" />
 
 **Email:** ayushgehlot100@gmail.com  
 **GitHub:** [@ayush-05-ggl](https://github.com/ayush-05-ggl)  
