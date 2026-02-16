@@ -1,0 +1,21 @@
+## 📑 TrueSight Wiki
+
+### Main Pages
+- [🏠 Home](Home)
+- [👥 Team Members](Home#team-members)
+- [🎯 Project Description](Home#project-description)
+- [🔬 Research Question](Home#research-question)
+- [🏗️ Architecture](Home#project-architecture)
+
+### Sprints
+- [📋 Sprint 0](Sprint-0) *(Current)*
+
+### Documentation
+- [📂 Repository](https://github.com/NikunjS91/TrueSight)
+- [📊 Project Board](https://github.com/NikunjS91/TrueSight/projects)
+- [🐛 Issues](https://github.com/NikunjS91/TrueSight/issues)
+
+### Resources
+- [CLIP Documentation](https://github.com/openai/CLIP)
+- [FastAPI Docs](https://fastapi.tiangolo.com/)
+- [React Docs](https://react.dev/)
