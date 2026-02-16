@@ -1,7 +1,6 @@
-Welcome to the TrueSight wiki!
 # 🔍 TrueSight Wiki
 
-![TrueSight Logo](https://via.placeholder.com/800x200/6366f1/ffffff?text=TrueSight+-+Image+Authenticity+Verification)
+![TrueSight Banner](https://via.placeholder.com/800x200/6366f1/ffffff?text=TrueSight+-+AI-Powered+Image+Authenticity+Verification)
 
 ---
 
@@ -64,13 +63,32 @@ The research will be validated using the CIFAKE dataset (60,000 real + 60,000 AI
 
 ## Team Members
 
-| Name | Email | Role |
-|------|-------|------|
-| Nikunj | ns96462n@pace.edu | Backend Developer / Docker Infrastructure |
-| [Member 2 Name] | [email]@pace.edu | [Role - e.g., Frontend Developer] |
-| [Member 3 Name] | [email]@pace.edu | [Role - e.g., ML/AI Engineer] |
-| [Member 4 Name] | [email]@pace.edu | [Role - e.g., Backend Developer] |
-| [Member 5 Name] | [email]@pace.edu | [Role - e.g., UI/UX Developer] |
+### Nikunj Shetye
+**Email:** ns96462n@pace.edu  
+**GitHub:** [@NikunjS91](https://github.com/NikunjS91)  
+**Role:** Project Lead / Backend Developer / DevOps
+
+### Ayush Gehlot  
+**Email:** ayushgehlot100@gmail.com  
+**GitHub:** [@ayush-05-ggl](https://github.com/ayush-05-ggl)  
+**Role:** Backend Developer / Research
+
+### Parth Desai
+**Email:** parth.pb28@gmail.com  
+**GitHub:** [@ParthDesaiiiiii](https://github.com/ParthDesaiiiiii)  
+**Role:** Frontend Developer / UI/UX
+
+### Deepesh Katudia
+**Email:** deepeshkatudia29@gmail.com  
+**GitHub:** [Pending]  
+**Role:** ML/AI Engineer / Model Integration
+
+### Manas Mahendra Manker
+**Email:** [Pending]  
+**GitHub:** [Pending]  
+**Role:** Full-Stack Developer / Testing
+
+---
 
 **Project Advisor:** Professor Kshitij Sharma  
 **Course:** CS691 - Capstone Project  
@@ -78,4 +96,116 @@ The research will be validated using the CIFAKE dataset (60,000 real + 60,000 AI
 **Semester:** Spring 2026  
 **Expected Completion:** May 2026
 
-*Last Updated: February 16, 2026*
+---
+
+## Technology Stack
+
+### Backend
+- **Python 3.13** - Runtime environment
+- **FastAPI 0.110.3** - Modern web framework
+- **OpenCLIP 2.26.1** - CLIP model for neural embeddings
+- **PyTorch 2.5.1** - Deep learning framework
+- **Pillow 11.0.0** - Image processing
+- **NumPy 2.2.1** - Numerical operations
+- **SQLite 3.x** - Database (MVP phase)
+
+### Frontend
+- **React 18.3.1** - UI framework
+- **Vite 5.4.21** - Build tool and dev server
+- **JavaScript (ES2022)** - Programming language
+- **CSS3** - Styling with glassmorphism design
+
+### AI/ML
+- **CLIP ViT-B-32** - Vision Transformer model (600MB)
+- **512-dimensional embeddings** - Semantic representation
+- **Perceptual hashing** - DCT-based visual fingerprinting
+
+### DevOps & Infrastructure
+- **Docker** - Containerization
+- **Docker Compose** - Multi-container orchestration
+- **Nginx** - Production web server
+- **Uvicorn** - ASGI server for FastAPI
+
+---
+
+## Project Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                         Frontend                             │
+│  (React + Vite → Nginx on Docker)                           │
+│  • Drag-and-drop image upload                               │
+│  • Trust score visualization                                │
+│  • Results dashboard with breakdown                         │
+│  • Analysis history tracking                                │
+└────────────────┬────────────────────────────────────────────┘
+                 │ HTTP REST API (Port 8000)
+                 ▼
+┌─────────────────────────────────────────────────────────────┐
+│                         Backend                              │
+│  (FastAPI + Uvicorn on Python 3.13)                         │
+│                                                              │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐     │
+│  │ CLIP ViT-B-32│  │    pHash     │  │  Merkle Tree │     │
+│  │ (512D embed) │  │  (64-bit)    │  │  (SHA-256)   │     │
+│  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘     │
+│         │                  │                  │              │
+│         └──────────────────┴──────────────────┘              │
+│                            │                                 │
+│                    ┌───────▼────────┐                       │
+│                    │  SQLite DB     │                       │
+│                    │  • registrations│                       │
+│                    │  • analyses    │                       │
+│                    │  • ledger      │                       │
+│                    └────────────────┘                       │
+└─────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Sprint 0 Status
+
+**Current Phase:** Project Setup & Planning  
+**Sprint Duration:** [Start Date] - February 16, 2026
+
+### Completed ✅
+- Project team formation (5 members)
+- Project proposal and professor approval
+- Research question definition
+- Technology stack selection
+- GitHub repository creation
+- Project Wiki initialization
+- Scope refinement based on professor feedback
+
+### In Progress 🚧
+- Team working agreement documentation
+- Initial repository structure setup
+- Development environment configuration
+
+### Next Sprint Goals 🎯
+- Implement basic FastAPI backend structure
+- Set up Docker development environment
+- Integrate CLIP model for image embedding generation
+- Create React frontend scaffolding
+- Implement pHash generation logic
+- Database schema design and implementation
+
+---
+
+## Quick Links
+
+- 📂 [GitHub Repository](https://github.com/NikunjS91/TrueSight)
+- 📊 [Project Board](https://github.com/NikunjS91/TrueSight/projects)
+- 📝 [Issues](https://github.com/NikunjS91/TrueSight/issues)
+- 🔧 [Pull Requests](https://github.com/NikunjS91/TrueSight/pulls)
+- 📧 **Contact:** ns96462n@pace.edu
+
+---
+
+**Repository:** https://github.com/NikunjS91/TrueSight  
+**Wiki Home:** https://github.com/NikunjS91/TrueSight/wiki
+
+---
+
+*Last Updated: February 16, 2026*  
+*Sprint 0 - Initial Setup Phase*
