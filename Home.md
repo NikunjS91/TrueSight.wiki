@@ -88,6 +88,8 @@ The research will be validated using the CIFAKE dataset (60,000 real + 60,000 AI
 **Role:** Full-Stack Developer / Testing
 
 ### Nikunj Shetye
+<img src="https://github.com/user-attachments/assets/d9e29893-8a2b-4267-abd5-f5135feb2074" width="150" style="border-radius: 50%;" />
+
 **Email:** ns96462n@pace.edu  
 **GitHub:** [@NikunjS91](https://github.com/NikunjS91)  
 **Role:** Backend Developer / DevOps
