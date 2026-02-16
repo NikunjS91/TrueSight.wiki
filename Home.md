@@ -63,30 +63,30 @@ The research will be validated using the CIFAKE dataset (60,000 real + 60,000 AI
 
 ## Team Members
 
-### Nikunj Shetye
-**Email:** ns96462n@pace.edu  
-**GitHub:** [@NikunjS91](https://github.com/NikunjS91)  
-**Role:** Project Lead / Backend Developer / DevOps
-
-### Ayush Gehlot  
-**Email:** ayushgehlot100@gmail.com  
-**GitHub:** [@ayush-05-ggl](https://github.com/ayush-05-ggl)  
-**Role:** Backend Developer / Research
-
 ### Parth Desai
 **Email:** parth.pb28@gmail.com  
 **GitHub:** [@ParthDesaiiiiii](https://github.com/ParthDesaiiiiii)  
-**Role:** Frontend Developer / UI/UX
+**Role:** Project Lead / Frontend Developer / UI/UX
 
 ### Deepesh Katudia
 **Email:** deepeshkatudia29@gmail.com  
 **GitHub:** [Pending]  
 **Role:** ML/AI Engineer / Model Integration
 
+### Ayush Gehlot  
+**Email:** ayushgehlot100@gmail.com  
+**GitHub:** [@ayush-05-ggl](https://github.com/ayush-05-ggl)  
+**Role:** Backend Developer / Research
+
 ### Manas Mahendra Manker
 **Email:** [Pending]  
 **GitHub:** [Pending]  
 **Role:** Full-Stack Developer / Testing
+
+### Nikunj Shetye
+**Email:** ns96462n@pace.edu  
+**GitHub:** [@NikunjS91](https://github.com/NikunjS91)  
+**Role:** Backend Developer / DevOps
 
 ---
 
@@ -104,7 +104,6 @@ The research will be validated using the CIFAKE dataset (60,000 real + 60,000 AI
 - 📊 [Project Board](https://github.com/NikunjS91/TrueSight/projects)
 - 📝 [Issues](https://github.com/NikunjS91/TrueSight/issues)
 - 🔧 [Pull Requests](https://github.com/NikunjS91/TrueSight/pulls)
-- 📧 **Contact:** ns96462n@pace.edu
 
 ---
 
