@@ -71,19 +71,8 @@
 
 ### Roles & Responsibilities
 
-**Nikunj Shetye** - Project Lead / Backend Dev / DevOps
+**Parth Desai** - Project Lead / Frontend Developer / UI/UX
 - Overall project coordination
-- FastAPI backend development
-- Docker containerization and deployment
-- Database design and implementation
-
-**Ayush Gehlot** - Backend Developer / Research
-- pHash algorithm implementation
-- Merkle ledger development
-- Research paper contributions
-- Backend API endpoints
-
-**Parth Desai** - Frontend Developer / UI/UX
 - React frontend development
 - User interface design
 - Trust score visualization
@@ -95,11 +84,23 @@
 - Model optimization and testing
 - AI detection logic
 
+**Ayush Gehlot** - Backend Developer / Research
+- pHash algorithm implementation
+- Merkle ledger development
+- Research paper contributions
+- Backend API endpoints
+
 **Manas Mahendra Manker** - Full-Stack Developer / Testing
 - Integration testing
 - Frontend-backend coordination
 - API testing
 - Quality assurance
+
+**Nikunj Shetye** - Backend Developer / DevOps
+- FastAPI backend development
+- Docker containerization and deployment
+- Database design and implementation
+- Backend infrastructure
 
 ---
 
