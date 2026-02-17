@@ -47,6 +47,20 @@ Based on this score, the system returns one of four verdicts:
 
 ---
 
+## Research Question
+
+**Primary Research Question:**  
+How effectively does a hybrid approach combining perceptual hashing and CLIP neural embeddings detect image manipulation compared to either method used alone?
+
+**Sub-questions:**
+1. Does the combined pHash + CLIP approach outperform individual methods in terms of accuracy, precision, and recall?
+2. What types of image manipulation does each method fail to detect, and how do their limitations complement each other?
+
+**Evaluation Method:**  
+The research will be validated using the CIFAKE dataset (60,000 real + 60,000 AI-generated images) with metrics including Accuracy, Precision, Recall, and F1-score across three configurations: pHash alone, CLIP alone, and the combined hybrid approach.
+
+---
+
 ## Technology Stack
 
 ### Backend
@@ -173,20 +187,6 @@ graph TB
     Frontend_Container -.->|network| Network
     Backend_Container -.->|network| Network
 ```
-
----
-
-## Research Question
-
-**Primary Research Question:**  
-How effectively does a hybrid approach combining perceptual hashing and CLIP neural embeddings detect image manipulation compared to either method used alone?
-
-**Sub-questions:**
-1. Does the combined pHash + CLIP approach outperform individual methods in terms of accuracy, precision, and recall?
-2. What types of image manipulation does each method fail to detect, and how do their limitations complement each other?
-
-**Evaluation Method:**  
-The research will be validated using the CIFAKE dataset (60,000 real + 60,000 AI-generated images) with metrics including Accuracy, Precision, Recall, and F1-score across three configurations: pHash alone, CLIP alone, and the combined hybrid approach.
 
 ---
 
