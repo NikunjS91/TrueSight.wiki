@@ -7,7 +7,6 @@
 - [🔬 Research Question](Home#research-question)
 - [💻 Technology Stack](Home#technology-stack)
 - [🏗️ System Architecture](Home#system-architecture)
-- [✅ Success Criteria](Home#success-criteria-mvp-definition)
 
 ### Sprints
 - [📋 Sprint 0](Sprint-0) *(Completed)*

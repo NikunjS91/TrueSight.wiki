@@ -89,178 +89,89 @@ Based on this score, the system returns one of four verdicts:
 
 ### High-Level Architecture Diagram
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                          Frontend Layer                          │
-│              (React 18 + Vite → Nginx on Docker)                │
-│  ┌────────────────────────────────────────────────────────────┐ │
-│  │  • Drag-and-drop image upload interface                    │ │
-│  │  • Trust score visualization with breakdown                │ │
-│  │  • Results dashboard (Authentic/Suspicious/Manipulated)    │ │
-│  │  • Analysis history with search and filtering              │ │
-│  │  • Real-time status updates                                │ │
-│  └────────────────────────────────────────────────────────────┘ │
-└────────────────┬────────────────────────────────────────────────┘
-                 │
-                 │ HTTP REST API (Port 8000)
-                 │ JSON Request/Response
-                 ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                         Backend Layer                            │
-│          (FastAPI + Uvicorn on Python 3.13 Docker)              │
-│  ┌────────────────────────────────────────────────────────────┐ │
-│  │                    API Endpoints                            │ │
-│  │  POST /register  →  Register original image                │ │
-│  │  POST /analyze   →  Analyze suspicious image               │ │
-│  │  GET  /registrations → List all registered images          │ │
-│  │  GET  /analyses  →  View analysis history                  │ │
-│  │  GET  /export/{type} → Export forensic reports (CSV)       │ │
-│  │  GET  /health    →  System health check                    │ │
-│  └────────────────────────────────────────────────────────────┘ │
-│                                                                  │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────────────┐ │
-│  │              │  │              │  │                      │ │
-│  │  CLIP Model  │  │    pHash     │  │   Merkle Ledger      │ │
-│  │  (ViT-B-32)  │  │  Generator   │  │   (SHA-256 Chain)    │ │
-│  │              │  │              │  │                      │ │
-│  │ • Load model │  │ • Resize 32x32│ │ • Record events      │ │
-│  │ • Extract    │  │ • Grayscale  │  │ • Link previous hash │ │
-│  │   512D vector│  │ • DCT transform│ │ • Calculate root    │ │
-│  │ • Cosine sim │  │ • 64-bit hash│  │ • Verify integrity   │ │
-│  │ • Threshold: │  │ • Hamming dist│ │ • Immutable history │ │
-│  │   0.85       │  │ • Threshold: │  │                      │ │
-│  │              │  │   15 bits    │  │                      │ │
-│  └──────┬───────┘  └──────┬───────┘  └──────┬───────────────┘ │
-│         │                  │                  │                  │
-│         └──────────────────┴──────────────────┘                  │
-│                            │                                     │
-│                    ┌───────▼─────────┐                          │
-│                    │                 │                          │
-│                    │   SQLite DB     │                          │
-│                    │                 │                          │
-│                    │ Tables:         │                          │
-│                    │ • registrations │                          │
-│                    │   - id          │                          │
-│                    │   - phash       │                          │
-│                    │   - clip_embed  │                          │
-│                    │   - timestamp   │                          │
-│                    │                 │                          │
-│                    │ • analyses      │                          │
-│                    │   - id          │                          │
-│                    │   - trust_score │                          │
-│                    │   - verdict     │                          │
-│                    │   - clip_sim    │                          │
-│                    │   - phash_sim   │                          │
-│                    │   - matched_id  │                          │
-│                    │   - timestamp   │                          │
-│                    │                 │                          │
-│                    │ • ledger        │                          │
-│                    │   - id          │                          │
-│                    │   - event_type  │                          │
-│                    │   - event_id    │                          │
-│                    │   - hash        │                          │
-│                    │   - prev_hash   │                          │
-│                    │   - timestamp   │                          │
-│                    └─────────────────┘                          │
-│                                                                  │
-└─────────────────────────────────────────────────────────────────┘
-
-                    Storage (Persistent)
-┌─────────────────────────────────────────────────────────────────┐
-│  backend/storage/                                                │
-│  ├── truesight.db        (SQLite database file)                 │
-│  ├── ledger.jsonl        (JSON Lines backup of ledger)          │
-│  └── merkle_root.txt     (Current Merkle root hash)             │
-└─────────────────────────────────────────────────────────────────┘
+```mermaid
+graph TB
+    subgraph Frontend["Frontend Layer - React 18 + Vite + Nginx"]
+        UI[User Interface<br/>• Drag-and-drop image upload<br/>• Trust score visualization<br/>• Results dashboard<br/>• Analysis history<br/>• Real-time status]
+    end
+    
+    subgraph Backend["Backend Layer - FastAPI + Uvicorn + Python 3.13"]
+        API[API Endpoints<br/>POST /register<br/>POST /analyze<br/>GET /registrations<br/>GET /analyses<br/>GET /export&#123;type&#125;<br/>GET /health]
+        
+        subgraph Detection["Detection Methods"]
+            CLIP[CLIP Model ViT-B-32<br/>• Load model<br/>• Extract 512D vector<br/>• Cosine similarity<br/>• Threshold: 0.85]
+            PHASH[pHash Generator<br/>• Resize 32x32<br/>• Grayscale<br/>• DCT transform<br/>• 64-bit hash<br/>• Hamming distance<br/>• Threshold: 15 bits]
+            MERKLE[Merkle Ledger SHA-256<br/>• Record events<br/>• Link previous hash<br/>• Calculate root<br/>• Verify integrity<br/>• Immutable history]
+        end
+        
+        DB[(SQLite Database<br/><br/>registrations table:<br/>id, phash, clip_embed, timestamp<br/><br/>analyses table:<br/>id, trust_score, verdict<br/>clip_sim, phash_sim, matched_id<br/><br/>ledger table:<br/>id, event_type, event_id<br/>hash, prev_hash, timestamp)]
+    end
+    
+    subgraph Storage["Persistent Storage"]
+        FILES[backend/storage/<br/>truesight.db<br/>ledger.jsonl<br/>merkle_root.txt]
+    end
+    
+    UI -->|HTTP REST API<br/>Port 8000<br/>JSON| API
+    API --> CLIP
+    API --> PHASH
+    API --> MERKLE
+    CLIP --> DB
+    PHASH --> DB
+    MERKLE --> DB
+    DB --> FILES
 ```
 
 ### Data Flow: Image Registration
 
-```
-1. User uploads image via frontend
-       ↓
-2. Frontend sends POST /register with image file
-       ↓
-3. Backend receives image
-       ↓
-4. Generate pHash (64-bit fingerprint)
-       ↓
-5. Generate CLIP embedding (512 dimensions)
-       ↓
-6. Store in registrations table
-       ↓
-7. Record event in Merkle ledger
-       ↓
-8. Calculate new Merkle root
-       ↓
-9. Return registration ID to frontend
-       ↓
-10. Frontend displays success with ID
+```mermaid
+flowchart TD
+    A[User uploads image via frontend] --> B[Frontend sends POST /register with image file]
+    B --> C[Backend receives image]
+    C --> D[Generate pHash - 64-bit fingerprint]
+    D --> E[Generate CLIP embedding - 512 dimensions]
+    E --> F[Store in registrations table]
+    F --> G[Record event in Merkle ledger]
+    G --> H[Calculate new Merkle root]
+    H --> I[Return registration ID to frontend]
+    I --> J[Frontend displays success with ID]
 ```
 
 ### Data Flow: Image Analysis
 
-```
-1. User uploads suspicious image via frontend
-       ↓
-2. Frontend sends POST /analyze with image file
-       ↓
-3. Backend receives image
-       ↓
-4. Generate pHash and CLIP embedding for uploaded image
-       ↓
-5. Query database for all registered images
-       ↓
-6. Compare pHash using Hamming distance
-       ↓
-7. Compare CLIP embeddings using cosine similarity
-       ↓
-8. Calculate weighted trust score:
-   Trust Score = (CLIP × 50%) + (pHash × 30%) + 
-                 (Ledger × 10%) + (Age × 10%)
-       ↓
-9. Determine verdict based on score:
-   • >85: Authentic
-   • 70-85: Suspicious
-   • <70: Manipulated
-   • No match: Unregistered
-       ↓
-10. Store analysis in database
-       ↓
-11. Record event in Merkle ledger
-       ↓
-12. Return results to frontend
-       ↓
-13. Frontend displays trust score, verdict, and breakdown
+```mermaid
+flowchart TD
+    A[User uploads suspicious image via frontend] --> B[Frontend sends POST /analyze with image file]
+    B --> C[Backend receives image]
+    C --> D[Generate pHash and CLIP embedding for uploaded image]
+    D --> E[Query database for all registered images]
+    E --> F[Compare pHash using Hamming distance]
+    F --> G[Compare CLIP embeddings using cosine similarity]
+    G --> H[Calculate weighted trust score<br/>CLIP × 50% + pHash × 30% + Ledger × 10% + Age × 10%]
+    H --> I[Determine verdict based on score<br/>>85: Authentic<br/>70-85: Suspicious<br/><70: Manipulated<br/>No match: Unregistered]
+    I --> J[Store analysis in database]
+    J --> K[Record event in Merkle ledger]
+    K --> L[Return results to frontend]
+    L --> M[Frontend displays trust score, verdict, and breakdown]
 ```
 
 ### Deployment Architecture
 
-```
-Docker Compose Orchestration
-┌─────────────────────────────────────┐
-│  docker-compose.yml                 │
-│                                     │
-│  Services:                          │
-│  ┌───────────────────────────────┐ │
-│  │  frontend:                    │ │
-│  │    build: ./frontend          │ │
-│  │    ports: 5173:80            │ │
-│  │    nginx serves static files  │ │
-│  └───────────────────────────────┘ │
-│                                     │
-│  ┌───────────────────────────────┐ │
-│  │  backend:                     │ │
-│  │    build: ./backend           │ │
-│  │    ports: 8000:8000          │ │
-│  │    uvicorn runs FastAPI      │ │
-│  │    volumes:                   │ │
-│  │      - ./backend/storage:/storage│
-│  └───────────────────────────────┘ │
-│                                     │
-│  networks:                          │
-│    - truesight-network             │
-└─────────────────────────────────────┘
+```mermaid
+graph TB
+    subgraph Docker["Docker Compose Orchestration - docker-compose.yml"]
+        subgraph Frontend_Container["Frontend Service"]
+            FE[build: ./frontend<br/>ports: 5173:80<br/>nginx serves static files]
+        end
+        
+        subgraph Backend_Container["Backend Service"]
+            BE[build: ./backend<br/>ports: 8000:8000<br/>uvicorn runs FastAPI<br/>volumes: ./backend/storage:/storage]
+        end
+        
+        Network[truesight-network]
+    end
+    
+    Frontend_Container -.->|network| Network
+    Backend_Container -.->|network| Network
 ```
 
 ---
@@ -276,142 +187,6 @@ How effectively does a hybrid approach combining perceptual hashing and CLIP neu
 
 **Evaluation Method:**  
 The research will be validated using the CIFAKE dataset (60,000 real + 60,000 AI-generated images) with metrics including Accuracy, Precision, Recall, and F1-score across three configurations: pHash alone, CLIP alone, and the combined hybrid approach.
-
----
-
-## Success Criteria (MVP Definition)
-
-The TrueSight Minimum Viable Product will be considered successful when the following criteria are met:
-
-### Core Functionality Requirements
-
-**Image Registration:**
-- ✅ System accepts JPG and PNG images up to 10MB
-- ✅ Generates 64-bit pHash fingerprint for each image
-- ✅ Generates 512-dimensional CLIP embedding for each image
-- ✅ Stores registration with timestamp in database
-- ✅ Records event in Merkle ledger with cryptographic proof
-- ✅ Returns unique registration ID to user
-
-**Image Analysis:**
-- ✅ System accepts suspicious images for verification
-- ✅ Compares against all registered images using pHash and CLIP
-- ✅ Calculates weighted trust score (0-100)
-- ✅ Returns verdict: Authentic / Suspicious / Manipulated / Unregistered
-- ✅ Provides detailed breakdown showing:
-  - CLIP similarity score
-  - pHash similarity score
-  - Matched original (if found)
-  - Ledger confirmation
-- ✅ Analysis completes in under 10 seconds per image
-
-**Cryptographic Provenance:**
-- ✅ Merkle ledger maintains tamper-proof audit trail
-- ✅ Every registration and analysis is recorded
-- ✅ Merkle root hash verifies ledger integrity
-- ✅ Historical records cannot be modified without detection
-
-**User Interface:**
-- ✅ Drag-and-drop image upload interface
-- ✅ Real-time progress indicators during processing
-- ✅ Clear visual display of trust score and verdict
-- ✅ Detailed breakdown of detection methods
-- ✅ Analysis history with search functionality
-- ✅ CSV export for forensic reporting
-
-### Research Validation Requirements
-
-**Quantitative Metrics:**
-- ✅ **Accuracy:** Combined approach achieves >80% accuracy on CIFAKE dataset
-- ✅ **Precision:** System correctly identifies manipulated images >85% of the time
-- ✅ **Recall:** System catches >80% of all manipulated images in test set
-- ✅ **F1-Score:** Balanced score >0.82 demonstrating overall effectiveness
-
-**Comparative Analysis:**
-- ✅ Combined pHash + CLIP approach outperforms pHash alone by >10%
-- ✅ Combined approach outperforms CLIP alone by >5%
-- ✅ Results demonstrate complementary strengths of both methods
-- ✅ Documented analysis of failure cases and limitations
-
-**Dataset Validation:**
-- ✅ Tested on CIFAKE dataset (minimum 400 images: 200 real + 200 AI-generated)
-- ✅ Results reproducible with documented random seed
-- ✅ Evaluation metrics calculated and reported in research paper
-- ✅ Confusion matrix showing true/false positives and negatives
-
-### Technical Requirements
-
-**Backend:**
-- ✅ FastAPI backend runs without errors
-- ✅ All API endpoints return proper HTTP status codes
-- ✅ Error handling for invalid inputs (wrong file type, too large, corrupted)
-- ✅ API documentation auto-generated at /docs endpoint
-- ✅ Health check endpoint returns system status
-
-**Frontend:**
-- ✅ React application loads without console errors
-- ✅ Responsive design works on desktop (1920x1080) and tablet (1024x768)
-- ✅ Image upload validates file type before submission
-- ✅ Loading states display during API calls
-- ✅ Error messages are user-friendly and actionable
-
-**DevOps:**
-- ✅ `docker-compose up --build` starts entire system successfully
-- ✅ Frontend accessible at http://localhost:5173
-- ✅ Backend API accessible at http://localhost:8000
-- ✅ Both containers communicate over Docker network
-- ✅ Persistent storage maintains data across container restarts
-- ✅ CLIP model (600MB) downloads on first start and caches properly
-
-**Testing:**
-- ✅ Unit tests for pHash generation
-- ✅ Unit tests for trust score calculation
-- ✅ Integration tests for /register and /analyze endpoints
-- ✅ Test coverage >70% for core backend logic
-- ✅ Manual testing checklist completed with screenshots
-
-### Documentation Requirements
-
-- ✅ README.md with setup instructions and quickstart guide
-- ✅ API documentation accessible via FastAPI /docs
-- ✅ Wiki with complete project description and team information
-- ✅ Architecture diagrams showing system design
-- ✅ Research paper documenting methodology and results
-- ✅ Installation manual for running locally and with Docker
-- ✅ User guide explaining how to register and analyze images
-
-### Demonstration Requirements
-
-**Live Demo Must Show:**
-1. ✅ Registering an original image and receiving confirmation
-2. ✅ Analyzing the same image → receiving "Authentic" verdict
-3. ✅ Analyzing a modified version → receiving "Manipulated" or "Suspicious"
-4. ✅ Analyzing an AI-generated image → detecting as fake or "Unregistered"
-5. ✅ Viewing analysis history with past results
-6. ✅ Exporting results as CSV forensic report
-
-**Pre-recorded Backup:**
-- ✅ Video demonstration (3-5 minutes) showing all core features
-- ✅ Fallback in case live demo encounters technical issues
-- ✅ Demonstrates system with narration explaining each step
-
-### Timeline Constraints
-
-- ✅ MVP completed by: **April 30, 2026** (2 weeks before final submission)
-- ✅ Testing and validation: **May 1-10, 2026**
-- ✅ Final presentation preparation: **May 11-15, 2026**
-- ✅ Final submission: **May 16, 2026**
-
-### Definition of "Done"
-
-A feature is considered complete when:
-- [ ] Code is written and follows project style guide
-- [ ] Unit tests are written and passing
-- [ ] Code review completed and approved by at least one teammate
-- [ ] Changes merged to main branch via Pull Request
-- [ ] Documentation updated (README, Wiki, API docs)
-- [ ] Feature tested in Docker environment
-- [ ] No regressions in existing functionality
 
 ---
 
