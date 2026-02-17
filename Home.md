@@ -231,7 +231,6 @@ The research will be validated using the CIFAKE dataset (60,000 real + 60,000 AI
 **Live Demo:** [Coming Soon]  
 
 **Contact:**  
-📧 Project Lead: ns96462n@pace.edu (Nikunj Shetye)  
 📧 Project Lead: parth.pb28@gmail.com (Parth Desai)  
 📧 Professor: kshitij.sharma@pace.edu (Professor Kshitij Sharma)
 
