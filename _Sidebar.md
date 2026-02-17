@@ -5,7 +5,9 @@
 - [👥 Team Members](Home#team-members)
 - [🎯 Project Description](Home#project-description)
 - [🔬 Research Question](Home#research-question)
-- [🏗️ Architecture](Home#project-architecture)
+- [💻 Technology Stack](Home#technology-stack)
+- [🏗️ System Architecture](Home#system-architecture)
+- [✅ Success Criteria](Home#success-criteria-mvp-definition)
 
 ### Sprints
 - [📋 Sprint 0](Sprint-0) *(Completed)*
@@ -21,3 +23,5 @@
 - [CLIP Documentation](https://github.com/openai/CLIP)
 - [FastAPI Docs](https://fastapi.tiangolo.com/)
 - [React Docs](https://react.dev/)
+- [Docker Docs](https://docs.docker.com/)
+- [CIFAKE Dataset](https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images)
