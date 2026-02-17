@@ -8,7 +8,9 @@
 - [🏗️ Architecture](Home#project-architecture)
 
 ### Sprints
-- [📋 Sprint 0](Sprint-0) *(Current)*
+- [📋 Sprint 0](Sprint-0) *(Completed)*
+- [📊 Sprint Burndown Charts](Sprint-Burndown-Charts)
+- [🚧 Sprint 1](Sprint-1) *(Planned)*
 
 ### Documentation
 - [📂 Repository](https://github.com/NikunjS91/TrueSight)
