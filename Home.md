@@ -1,6 +1,6 @@
 # 🔍 TrueSight Wiki
 
-![TrueSight Banner](https://via.placeholder.com/800x200/6366f1/ffffff?text=TrueSight+-+AI-Powered+Image+Authenticity+Verification)
+![TrueSight Banner](https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/images/truesight-banner.png)
 
 ---
 
