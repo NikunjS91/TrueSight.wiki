@@ -212,6 +212,7 @@ graph TB
 
 ## Quick Links
 
+- 🎤 [Project Presentation](https://www.canva.com/design/DAHBhpsfwsU/HtSv_fP32VCUrcH3HU244A/edit?utm_content=DAHBhpsfwsU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 - 📂 [GitHub Repository](https://github.com/NikunjS91/TrueSight)
 - 📊 [Project Board](https://github.com/NikunjS91/TrueSight/projects)
 - 📝 [Issues](https://github.com/NikunjS91/TrueSight/issues)
