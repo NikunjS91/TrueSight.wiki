@@ -224,17 +224,25 @@
 
 ### Burndown Chart
 
-![Sprint 0 Burndown Chart](https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/images/charts/sprint0_burndown.png)
+![Sprint 0 Burndown Chart - Enhanced](https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/images/charts/sprint0_burndown_enhanced.png)
 
 **Key Metrics:**
 - **Planned Tasks:** 4
 - **Completed Tasks:** 4
 - **Completion Rate:** 100%
+- **Velocity:** 0.27 tasks/day
 - **Sprint Duration:** 15 days (Feb 4-18, 2026)
 - **Actual Completion:** Feb 15, 2026 (3 days early)
 
+**Chart Features:**
+- 🔵 **Blue Line:** Ideal burndown trajectory (linear from 4 to 0)
+- 🟠 **Orange Line:** Actual task completion progress
+- ⭐ **Green Star:** Sprint completion marker (Feb 15)
+- 📊 **Gray Shading:** Weekend periods (Saturdays & Sundays)
+- ✅ **Status Box:** Real-time completion information
+
 **Analysis:**
-The team maintained steady progress throughout Sprint 0, completing all planned tasks ahead of schedule. The burndown shows consistent work with a brief plateau during the planning phase (Feb 6-9), followed by accelerated completion of infrastructure and documentation tasks.
+The team maintained steady progress throughout Sprint 0, completing all planned tasks ahead of schedule. The burndown shows consistent work with a brief plateau during the planning phase (Feb 6-9), followed by accelerated completion of infrastructure and documentation tasks. Weekend periods are highlighted in gray, showing that most progress occurred during weekdays as expected for an academic project.
 
 ---
 

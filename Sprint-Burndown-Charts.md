@@ -58,30 +58,38 @@ Velocity: 50 story points in 14 days
 **Planned Tasks:** 4  
 **Completed Tasks:** 4  
 **Completion Rate:** 100%  
+**Velocity:** 0.27 tasks/day  
 **Days Ahead/Behind:** Completed 3 days early (on Feb 15)  
 
-**Burndown Visualization:**
+### Enhanced Sprint 0 Burndown Chart
 
-```
-Tasks
-   4 |●
-     |  ●●●●●
-   3 |        ●●
-   2 |          ●●●
-   1 |             ●
-   0 |_______________●●●●
-      4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 (Days)
-      Feb 2026
-      
-Trend: Steady progress after initial plateau
-Key Achievement: All tasks completed by Feb 15
-```
+![Sprint 0 Burndown - Enhanced](https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/images/charts/sprint0_burndown_enhanced.png)
 
-**Sprint 0 Burndown Chart:**
+**Chart Features:**
+- **Blue Line with Dots:** Ideal burndown trajectory (linear decline from 4 to 0)
+- **Orange Line with Dots:** Actual task completion progress
+- **Green Star (⭐):** Sprint completion marker on February 15, 2026
+- **Green Dashed Line:** Vertical completion date indicator
+- **Gray Shading:** Weekend periods (Saturdays & Sundays)
+- **Status Box:** Real-time sprint completion information (upper left)
 
-![Sprint 0 Burndown](https://github.com/user-attachments/assets/sprint-0-burndown.png)
+**Key Insights:**
+- Sprint maintained steady velocity after initial 3-day planning phase (Feb 4-6)
+- Consistent progress during weekdays with expected slowdown on weekends (Feb 8-9, 15-16)
+- Completed 3 days ahead of schedule, demonstrating efficient planning and execution
+- No significant blockers or delays encountered during sprint
 
-*Chart shows ideal burndown (blue) vs actual remaining tasks (orange). Sprint completed successfully on Feb 15, 2026.*
+### Standard Sprint 0 Burndown Chart
+
+For reports and presentations requiring a simpler visualization:
+
+![Sprint 0 Burndown - Standard](https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/images/charts/sprint0_burndown.png)
+
+**Download Options:**
+- [Enhanced Version (PNG, 300 DPI)](https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/images/charts/sprint0_burndown_enhanced.png)
+- [Enhanced Version (PDF)](https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/images/charts/sprint0_burndown_enhanced.pdf)
+- [Standard Version (PNG, 300 DPI)](https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/images/charts/sprint0_burndown.png)
+- [Standard Version (PDF)](https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/images/charts/sprint0_burndown.pdf)
 
 ---
 
