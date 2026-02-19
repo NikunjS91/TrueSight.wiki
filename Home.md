@@ -47,6 +47,85 @@ Based on this score, the system returns one of four verdicts:
 
 ---
 
+## User Personas
+
+TrueSight is designed to serve three primary user groups, each with distinct needs and use cases:
+
+### Persona 1: Sarah Chen - Digital Content Moderator
+
+<img src="https://via.placeholder.com/150" alt="Sarah Chen" width="150" style="border-radius: 50%;" />
+
+**Role:** Works at a major social media platform, responsible for reviewing user-generated content.
+
+**Challenges:**
+- Deals with a high volume of daily image uploads
+- Needs to quickly identify manipulated or duplicate images that violate platform policies
+- Struggles with sophisticated deepfakes and subtle alterations
+
+**How TrueSight Helps:**
+Provides rapid and accurate identification of near-duplicates and manipulated images, significantly speeding up content review and reducing manual effort.
+
+**Values Most:**
+- Speed and superior accuracy
+- Reduced false positives
+- Ease of integration into existing workflows
+- Clear confidence scores for decision-making
+
+**Hobbies:**
+Photography, digital art, technology podcasts, gaming
+
+---
+
+### Persona 2: Dr. Alex Kim - Cybersecurity Researcher
+
+<img src="https://via.placeholder.com/150" alt="Dr. Alex Kim" width="150" style="border-radius: 50%;" />
+
+**Role:** Academic and industry researcher focused on deepfakes, image forensics, and digital authenticity.
+
+**Challenges:**
+- Requires robust tools for in-depth analysis of image manipulation techniques
+- Needs quantifiable data to support research findings
+- Demands reproducible results for academic publication
+
+**How TrueSight Helps:**
+Offers detailed similarity metrics and comprehensive audit trails, enabling precise analysis of image alterations and supporting rigorous experimental design.
+
+**Values Most:**
+- Quantifiable scoring (confidence levels)
+- Audit-ready logs for reproducible evaluation
+- Technical depth and the hybrid detection approach
+- Detailed breakdown of detection methods
+
+**Hobbies:**
+Academic research, cybersecurity conferences, machine learning experiments, chess
+
+---
+
+### Persona 3: Mark Jones - News Media Fact-Checker
+
+<img src="https://via.placeholder.com/150" alt="Mark Jones" width="150" style="border-radius: 50%;" />
+
+**Role:** Journalist and fact-checker for a reputable news organization, responsible for verifying the authenticity of visual media in news stories.
+
+**Challenges:**
+- Must quickly verify the originality and integrity of images before publication
+- Needs clear evidence to debunk misinformation
+- Requires reliable tools to maintain journalistic credibility
+
+**How TrueSight Helps:**
+Provides clear confidence scores and comprehensive evidence trails, allowing for quick, reliable image verification and transparent reporting on image authenticity.
+
+**Values Most:**
+- Reliability and clear explanations of verification results
+- Confidence levels and evidence trails
+- Ability to trace the history of an image's verification
+- Transparent reporting on image authenticity
+
+**Hobbies:**
+Investigative journalism, media ethics, documentary films, hiking
+
+---
+
 ## Research Question
 
 **Primary Research Question:**  
