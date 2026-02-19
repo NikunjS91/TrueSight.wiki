@@ -37,43 +37,51 @@ Velocity: 50 story points in 14 days
 
 ## Sprint 0 - Burndown Chart
 
-**Sprint Duration:** February 10 - February 16, 2026 (7 days)  
-**Total Story Points:** 13  
+**Sprint Duration:** February 4 - February 18, 2026 (15 days)  
+**Total Tasks:** 4  
 **Status:** ✅ Completed
 
-| Day | Date | Tasks Completed | Points Remaining | Notes |
+| Day | Date | Tasks Completed | Tasks Remaining | Notes |
 |-----|------|----------------|------------------|-------|
-| 1 | Feb 10 | Sprint planning meeting | 13 | Sprint kickoff |
-| 2 | Feb 11 | Team formation, role assignments | 10 | -3 points |
-| 3 | Feb 12 | Technology stack research | 8 | -2 points |
-| 4 | Feb 13 | Professor meeting, scope refinement | 5 | -3 points |
-| 5 | Feb 14 | GitHub repo setup | 3 | -2 points |
-| 6 | Feb 15 | Wiki creation, documentation | 1 | -2 points |
-| 7 | Feb 16 | Sprint retrospective | 0 | ✅ Sprint complete |
+| 1 | Feb 4 | Sprint planning meeting | 4 | Sprint kickoff |
+| 2 | Feb 5 | Team formation complete | 3 | -1 task |
+| 3-7 | Feb 6-9 | Technology stack research, role refinement | 3 | Planning & research phase |
+| 8 | Feb 10 | GitHub repo setup, initial configuration | 2 | -1 task |
+| 9 | Feb 11 | Repository structure established | 2 | Infrastructure phase |
+| 10 | Feb 12 | Wiki page creation started | 1 | -1 task |
+| 11-13 | Feb 13-14 | Documentation and wiki development | 1 | Content creation |
+| 14 | Feb 15 | Sprint retrospective & wiki completion | 0 | -1 task, ✅ Sprint complete |
+| 15 | Feb 16-18 | Buffer period, final reviews | 0 | Sprint closed |
 
 ### Sprint 0 Metrics
 
-**Planned Velocity:** 13 story points  
-**Actual Velocity:** 13 story points  
+**Planned Tasks:** 4  
+**Completed Tasks:** 4  
 **Completion Rate:** 100%  
-**Days Ahead/Behind:** On schedule  
+**Days Ahead/Behind:** Completed 3 days early (on Feb 15)  
 
 **Burndown Visualization:**
 
 ```
-Points
-  13 |●
-     |  ●●
-  10 |      ●
-   8 |        ●●
-   5 |            ●
-   3 |              ●
-   1 |                ●
-   0 |__________________●
-      1  2  3  4  5  6  7  (Days)
+Tasks
+   4 |●
+     |  ●●●●●
+   3 |        ●●
+   2 |          ●●●
+   1 |             ●
+   0 |_______________●●●●
+      4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 (Days)
+      Feb 2026
       
-Trend: Steady progress, no blockers
+Trend: Steady progress after initial plateau
+Key Achievement: All tasks completed by Feb 15
 ```
+
+**Sprint 0 Burndown Chart:**
+
+![Sprint 0 Burndown](https://github.com/user-attachments/assets/sprint-0-burndown.png)
+
+*Chart shows ideal burndown (blue) vs actual remaining tasks (orange). Sprint completed successfully on Feb 15, 2026.*
 
 ---
 
