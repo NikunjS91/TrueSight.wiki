@@ -7,6 +7,7 @@
 - [🔬 Research Question](Home#research-question)
 - [💻 Technology Stack](Home#technology-stack)
 - [🏗️ System Architecture](Home#system-architecture)
+- [🎤 Presentations](Home#presentations)
 
 ### Sprints
 - [📋 Sprint 0](Sprint-0) *(Completed)*
