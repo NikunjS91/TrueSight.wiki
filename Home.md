@@ -266,5 +266,5 @@ This project is developed for educational purposes as part of the CS691 Capstone
 *🔍 TrueSight - AI-Powered Image Authenticity Verification*  
 *Combating deepfakes and misinformation through multi-layered detection*  
 
-*Last Updated: February 17, 2026 | Sprint 0 - Initial Setup Phase*  
+*Last Updated: March 4, 2026 | Sprint 1 - In Progress*  
 *Page maintained by: TrueSight Development Team*

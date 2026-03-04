@@ -95,35 +95,42 @@ For reports and presentations requiring a simpler visualization:
 
 ## Sprint 1 - Burndown Chart
 
-**Sprint Duration:** February 17 - March 2, 2026 (14 days)  
-**Total Story Points:** 30 (estimated)  
-**Status:** 🚧 In Progress
+**Sprint Duration:** March 4 - March 18, 2026 (14 days)  
+**Total Story Points:** 21  
+**Status:** � In Progress
 
 ### Planned Tasks
 
-| Task | Story Points | Assignee | Status |
-|------|--------------|----------|--------|
-| Docker environment setup | 3 | Nikunj | ⏳ Not started |
-| CLIP model integration | 8 | Deepesh | ⏳ Not started |
-| pHash implementation | 5 | Ayush | ⏳ Not started |
-| Basic FastAPI endpoints | 4 | Nikunj/Ayush | ⏳ Not started |
-| React frontend shell | 5 | Parth | ⏳ Not started |
-| SQLite database schema | 3 | Ayush | ⏳ Not started |
-| Integration testing | 2 | Manas | ⏳ Not started |
+| User Story | Story Points | Assignee | Status |
+|------------|--------------|----------|--------|
+| US-1 Image Registration | 3 | Nikunj | ⏳ To Do |
+| US-2 Image Analysis | 5 | Nikunj + Deepesh | ⏳ To Do |
+| US-3 SQLite Storage + History | 2 | Ayush | ⏳ To Do |
+| US-4 Hamming Distance | 3 | Deepesh | ⏳ To Do |
+| US-5 Image Classification | 3 | Deepesh | ⏳ To Do |
+| US-6 Backend API Testing | 5 | Manas | ⏳ To Do |
 
-**Total:** 30 story points
+**Total: 21 story points**
 
 ### Daily Progress (Updated Daily)
 
 | Day | Date | Tasks Completed | Points Remaining | Notes |
 |-----|------|----------------|------------------|-------|
-| 1 | Feb 17 | - | 30 | Sprint start |
-| 2 | Feb 18 | - | - | *Update daily* |
-| 3 | Feb 19 | - | - | - |
-| 4 | Feb 20 | - | - | - |
-| 5 | Feb 21 | - | - | - |
-| ... | ... | - | - | - |
-| 14 | Mar 2 | - | - | Sprint end |
+| 1 | Mar 4 | - | 21 | Sprint start |
+| 2 | Mar 5 | - | - | *Update daily* |
+| 3 | Mar 6 | - | - | - |
+| 4 | Mar 7 | - | - | - |
+| 5 | Mar 8 | - | - | - |
+| 6 | Mar 9 | - | - | - |
+| 7 | Mar 10 | - | - | - |
+| 8 | Mar 11 | - | - | - |
+| 9 | Mar 12 | - | - | - |
+| 10 | Mar 13 | - | - | - |
+| 11 | Mar 14 | - | - | - |
+| 12 | Mar 15 | - | - | - |
+| 13 | Mar 16 | - | - | - |
+| 14 | Mar 17 | - | - | - |
+| 15 | Mar 18 | - | 0 | Sprint end |
 
 *This table will be updated at the end of each day during the sprint.*
 
@@ -206,7 +213,7 @@ Tracking velocity helps predict future sprint capacity.
 | Sprint | Planned Points | Completed Points | Velocity | Notes |
 |--------|---------------|------------------|----------|-------|
 | Sprint 0 | 13 | 13 | 100% | Setup phase, smaller scope |
-| Sprint 1 | 30 | TBD | TBD% | First development sprint |
+| Sprint 1 | 21 | TBD | TBD% | First development sprint |
 | Sprint 2 | TBD | TBD | TBD% | - |
 | Sprint 3 | TBD | TBD | TBD% | - |
 | Sprint 4 | TBD | TBD | TBD% | - |
@@ -290,8 +297,9 @@ For TrueSight project, we use the following scale:
 ## Current Sprint Status
 
 **Active Sprint:** Sprint 1  
+**Started:** March 4, 2026  
 **Days Remaining:** 14 days  
-**Points Remaining:** 30 / 30  
+**Points Remaining:** 21 / 21  
 **Burn Rate:** 0 points/day (sprint just started)  
 **Projected Completion:** On track (pending updates)
 
