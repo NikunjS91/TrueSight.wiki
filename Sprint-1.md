@@ -51,8 +51,7 @@
 | 11 | Mar 14 | | | |
 | 12 | Mar 15 | | | |
 | 13 | Mar 16 | | | |
-| 14 | Mar 17 | | | |
-| 15 | Mar 18 | Sprint close, retrospective prep | | All |
+| 14 | Mar 17 | Final testing, PR merges, sprint close prep | | All |
 
 ---
 
