@@ -237,7 +237,7 @@ graph TB
 - 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-0)
 
 ### Sprint 1 Presentation
-- 🎤 [View Presentation Slides on Canva](#)
+- 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHDYUmR4Eg/NU70HWq22L1khh17l4OY3A/edit)
 - 📹 [Watch Sprint 1 Presentation Video on YouTube](#)
 - 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-1)
 
