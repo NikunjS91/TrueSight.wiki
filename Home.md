@@ -111,6 +111,8 @@ The research will be validated using the CIFAKE dataset (60,000 real + 60,000 AI
 
 ## System Architecture
 
+**Jump to diagram:** [High-Level Architecture](#high-level-architecture-diagram) · [Context Diagram](#context-diagram) · [ER Diagram](#er-diagram) · [Sequence Diagram](#sequence-diagram) · [State Diagram](#state-diagram) · [Class Diagram](#class-diagram) · [Deployment Architecture](#deployment-architecture)
+
 ### High-Level Architecture Diagram
 
 ```mermaid
@@ -196,6 +198,196 @@ graph TB
     
     Frontend_Container -.->|network| Network
     Backend_Container -.->|network| Network
+```
+
+---
+
+## Architecture Diagrams
+
+### Context Diagram
+
+```mermaid
+graph TB
+    User1["👤 Sarah Chen\nContent Moderator"]
+    User2["👤 Dr. Alex Kim\nCybersecurity Researcher"]
+    User3["👤 Mark Jones\nFact-Checker"]
+
+    subgraph TrueSight["TrueSight System"]
+        FE["React Frontend\nPort 5173"]
+        BE["FastAPI Backend\nPort 8000"]
+    end
+
+    subgraph External["External Systems"]
+        CLIP["OpenAI CLIP\nViT-B-32 Model"]
+        DB[("SQLite Database")]
+        Docker["Docker Compose\nOrchestration"]
+    end
+
+    User1 -->|Upload & verify images| FE
+    User2 -->|API integration & research| BE
+    User3 -->|Fact-check suspicious media| FE
+    FE -->|REST API calls| BE
+    BE -->|Inference| CLIP
+    BE -->|Read / Write| DB
+    Docker -->|Orchestrates| TrueSight
+```
+
+---
+
+### ER Diagram
+
+```mermaid
+erDiagram
+    REGISTRATIONS {
+        int id PK
+        string sha256 UK
+        string phash
+        bytes clip_embedding
+        datetime registered_at
+    }
+    ANALYSES {
+        int id PK
+        string sha256
+        float trust_score
+        string verdict
+        float clip_similarity
+        float phash_similarity
+        int matched_registration_id FK
+        datetime analyzed_at
+    }
+    LEDGER {
+        int id PK
+        string event_type
+        int event_id
+        string sha256_hash
+        string prev_hash
+        string merkle_root
+        datetime timestamp
+    }
+
+    REGISTRATIONS ||--o{ ANALYSES : "matched by"
+    REGISTRATIONS ||--o{ LEDGER : "recorded in"
+    ANALYSES ||--o{ LEDGER : "recorded in"
+```
+
+---
+
+### Sequence Diagram
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant FE as React Frontend
+    participant API as FastAPI Backend
+    participant PHASH as pHash Service
+    participant CLIP as CLIP Service
+    participant DB as SQLite Database
+    participant LEDGER as Merkle Ledger
+
+    User->>FE: Upload suspicious image
+    FE->>API: POST /analyze (multipart/form-data)
+    API->>PHASH: compute_phash(image)
+    PHASH-->>API: 64-bit hash
+    API->>CLIP: compute_embedding(image)
+    CLIP-->>API: 512-dim vector
+    API->>DB: SELECT * FROM registrations
+    DB-->>API: All registered images
+    API->>API: Hamming distance comparison
+    API->>API: Cosine similarity comparison
+    API->>API: Calculate weighted trust score
+    API->>DB: INSERT INTO analyses
+    API->>LEDGER: record_event(analysis_id)
+    LEDGER-->>API: ledger_hash + merkle_root
+    API-->>FE: JSON response (trust_score, verdict, breakdown)
+    FE-->>User: Display results dashboard
+```
+
+---
+
+### State Diagram
+
+```mermaid
+stateDiagram-v2
+    [*] --> Uploaded : User uploads image
+
+    Uploaded --> Registering : POST /register
+    Registering --> Registered : pHash + CLIP stored
+    Registering --> RegistrationFailed : Invalid file or error
+
+    Uploaded --> Analyzing : POST /analyze
+    Registered --> Analyzing : POST /analyze (known image)
+
+    Analyzing --> Authentic : Trust score > 85
+    Analyzing --> Suspicious : Trust score 70-85
+    Analyzing --> Manipulated : Trust score < 70
+    Analyzing --> Unregistered : No match found
+    Analyzing --> AnalysisFailed : Error or timeout
+
+    Authentic --> [*]
+    Suspicious --> [*]
+    Manipulated --> [*]
+    Unregistered --> [*]
+    RegistrationFailed --> [*]
+    AnalysisFailed --> [*]
+```
+
+---
+
+### Class Diagram
+
+```mermaid
+classDiagram
+    class FastAPIApp {
+        +register_image(file: UploadFile) RegistrationResponse
+        +analyze_image(file: UploadFile) AnalysisResponse
+        +get_analyses(limit: int) List~Analysis~
+        +get_registrations(limit: int) List~Registration~
+        +export_ledger() LedgerExport
+        +health_check() dict
+    }
+
+    class PHashService {
+        -DCT_SIZE: int
+        +compute_phash(image: Image) str
+        +hamming_distance(hash1: str, hash2: str) int
+        +are_similar(hash1: str, hash2: str, threshold: int) bool
+    }
+
+    class CLIPService {
+        -model: CLIP
+        -preprocess: Transform
+        -device: str
+        +load_model() void
+        +compute_embedding(image: Image) ndarray
+        +cosine_similarity(vec1: ndarray, vec2: ndarray) float
+    }
+
+    class MerkleService {
+        -ledger_path: str
+        +record_event(event_type: str, event_id: int, sha256: str) LedgerEntry
+        +compute_merkle_root(entries: List) str
+        +verify_integrity() bool
+        +export_ledger() List~LedgerEntry~
+    }
+
+    class DatabaseService {
+        -db_path: str
+        +store_registration(phash: str, embedding: bytes, sha256: str) int
+        +store_analysis(result: AnalysisResult) int
+        +get_all_registrations() List~Registration~
+        +get_analyses(limit: int) List~Analysis~
+    }
+
+    class TrustScoreCalculator {
+        +calculate(clip_sim: float, phash_sim: float, in_ledger: bool, age_days: int) float
+        +get_verdict(score: float) str
+    }
+
+    FastAPIApp --> PHashService : uses
+    FastAPIApp --> CLIPService : uses
+    FastAPIApp --> MerkleService : uses
+    FastAPIApp --> DatabaseService : uses
+    FastAPIApp --> TrustScoreCalculator : uses
 ```
 
 ---
