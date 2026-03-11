@@ -239,6 +239,7 @@ graph TB
 ### Sprint 1 Presentation
 - 🎤 [View Presentation Slides on Canva](#)
 - 📹 [Watch Sprint 1 Presentation Video on YouTube](#)
+- 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-1)
 
 ---
 
