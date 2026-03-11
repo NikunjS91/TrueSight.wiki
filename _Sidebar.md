@@ -9,6 +9,11 @@
   - [Persona 3: Mark Jones](Persona-3-Mark-Jones)- [�🔬 Research Question](Home#research-question)
 - [💻 Technology Stack](Home#technology-stack)
 - [🏗️ System Architecture](Home#system-architecture)
+  - [🗺️ Context Diagram](Context-Diagram)
+  - [🗄️ ER Diagram](ER-Diagram)
+  - [🔀 Sequence Diagram](Sequence-Diagram)
+  - [🔄 State Diagram](State-Diagram)
+  - [🧱 Class Diagram](Class-Diagram)
 - [🎤 Presentations](Home#presentations)
 
 ### Sprints
