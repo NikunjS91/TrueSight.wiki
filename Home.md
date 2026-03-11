@@ -235,6 +235,10 @@ graph TB
 - 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHBhpsfwsU/HtSv_fP32VCUrcH3HU244A/edit?utm_content=DAHBhpsfwsU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 - 📹 [Watch Sprint 0 Presentation Video on YouTube](https://youtu.be/ZSFKHRr8qwY)
 
+### Sprint 1 Presentation
+- 🎤 [View Presentation Slides on Canva](#)
+- 📹 [Watch Sprint 1 Presentation Video on YouTube](#)
+
 ---
 
 **Repository:** https://github.com/NikunjS91/TrueSight  
