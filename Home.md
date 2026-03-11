@@ -240,7 +240,7 @@ graph TB
 
 ### Sprint 1 Presentation
 - 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHDYUmR4Eg/NU70HWq22L1khh17l4OY3A/edit)
-- 📹 [Watch Sprint 1 Presentation Video on YouTube](#)
+- 📹 [Watch Sprint 1 Presentation Video on YouTube](https://youtu.be/WmrIO9wuIxM)
 - 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-1)
 
 ### Sprint 2 Presentation
