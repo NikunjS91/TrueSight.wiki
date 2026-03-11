@@ -117,17 +117,17 @@
 ## Sprint Charts
 
 ### Burndown Chart
-![Sprint 1 Burndown Chart](assets/sprint1/graphs/burndown.jpeg)
+![Sprint 1 Burndown Chart](https://github.com/NikunjS91/TrueSight/wiki/assets/sprint1/graphs/burndown.jpeg)
 
 *Tracks remaining story points day-by-day across the 14-day sprint.*
 
 ### Velocity Chart
-![Sprint 1 Velocity Chart](assets/sprint1/graphs/velocity.jpeg)
+![Sprint 1 Velocity Chart](https://github.com/NikunjS91/TrueSight/wiki/assets/sprint1/graphs/velocity.jpeg)
 
 *Compares story points committed vs. completed for Sprint 1.*
 
 ### Stories Completed vs. Not Completed
-![Sprint 1 Pie Chart](assets/sprint1/graphs/committed%20ratio.jpeg)
+![Sprint 1 Pie Chart](https://github.com/NikunjS91/TrueSight/wiki/assets/sprint1/graphs/committed%20ratio.jpeg)
 
 *Proportion of user stories completed by sprint end.*
 
