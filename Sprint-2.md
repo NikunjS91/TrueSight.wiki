@@ -2,7 +2,7 @@
 
 **Status:** ✅ Completed  
 **Duration:** March 18 – April 1, 2026 (14 days)  
-**Total Story Points:** 89 story points  
+**Total Story Points:** 26 story points  
 **Sprint Goal:** Enhance TrueSight by adding provenance, auditability, and explainability, making the system more reliable, transparent, and closer to a production-ready solution.
 
 ---
@@ -97,12 +97,12 @@ These visuals were extracted from the uploaded PowerPoint and kept local in the 
 
 | Metric | Planned | Actual |
 |--------|---------|--------|
-| Story Points Committed | 89 | 85 |
-| Story Points Completed | 89 | 85 |
-| Completion Rate | 100% | 95.5% |
-| Velocity | 85 pts | 85 pts |
+| Story Points Committed | 26 | 26 |
+| Story Points Completed | 26 | 26 |
+| Completion Rate | 100% | 100% |
+| Velocity | 26 pts | 26 pts |
 | Sprint Duration | 14 days | 14 days |
-| Completed / Committed Ratio | 100% | 95.5% |
+| Completed / Committed Ratio | 100% | 100% |
 | Test Cases Passed | 7 | 7 |
 | Test Cases Failed | 0 | 0 |
 
@@ -202,4 +202,4 @@ These visuals were extracted from the uploaded PowerPoint and kept local in the 
 
 ---
 
-*Sprint Completed Apr 1, 2026 | Velocity: 85 pts | 95.5% Completion Rate*
+*Sprint Completed Apr 1, 2026 | Velocity: 26 pts | 100% Completion Rate*
