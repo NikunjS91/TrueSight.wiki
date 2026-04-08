@@ -118,6 +118,32 @@
 
 ---
 
+## Presentation Assets
+
+These visuals were extracted from the uploaded PowerPoint and kept local in the wiki so the page can reference them directly.
+
+### Burndown Chart
+![Sprint 2 Reference Burndown Chart](assets/sprint2/charts/burndown.png)
+
+*Reference burndown chart from the presentation deck.*
+
+### Completed / Committed Ratio
+![Sprint 2 Reference Completed / Committed Ratio](assets/sprint2/charts/committed_ratio.png)
+
+*Reference ratio chart from the presentation deck.*
+
+### Velocity Chart
+![Sprint 2 Reference Velocity Chart](assets/sprint2/charts/velocity.png)
+
+*Reference velocity chart from the presentation deck.*
+
+### Current MVP Screenshot
+![TrueSight MVP Screenshot](assets/sprint2/screenshots/screenshot-1.png)
+
+*Current frontend state shown in the uploaded presentation.*
+
+---
+
 ## Sprint Summary
 
 | Metric | Planned | Actual |
