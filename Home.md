@@ -246,8 +246,8 @@ graph TB
 ### Sprint 2 Presentation
 > 🔄 In Progress — March 18 – April 1, 2026
 
-- 🎤 Presentation Slides — Coming Soon
-- 📹 Presentation Video — Coming Soon
+- 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHGASS2kEU/hxQzesJdpH6C6AZ0NoZYcQ/edit)
+- 📹 [Watch Sprint 2 Presentation Video on YouTube](https://www.youtube.com/watch?v=WmrIO9wuIxM)
 - 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-2)
 
 ---
