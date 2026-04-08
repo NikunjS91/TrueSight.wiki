@@ -1,99 +1,124 @@
-# Sprint 2 — Provenance, Auditability & Explainability
+# Sprint 2 — CLIP Integration & Hybrid Scoring
 
-**Status:** ✅ Completed  
-**Duration:** March 25 – April 7, 2026 (14 days)  
-**Total Story Points:** 26 story points  
-**Sprint Goal:** Enhance TrueSight by adding provenance, auditability, and explainability, making the system more reliable, transparent, and closer to a production-ready solution.
+**Status:** ✅ Completed
+**Total Story Points:** 26 story points
+**Sprint Goal:** Enhance TrueSight beyond the basic pHash MVP by adding CLIP-based semantic similarity, hybrid scoring, improved classification, and API enhancements.
 
 ---
 
 ## Sprint Objectives
 
 ### Primary Goals
-- [ ] Implement provenance tracking using Merkle ledger
-- [ ] Add audit trail for image verification history
-- [ ] Provide explainable trust score breakdown for pHash vs CLIP contribution
-- [ ] Enhance UI/UX for result visualization and usability
-- [ ] Add detailed logs for verification and analysis workflows
-- [ ] Improve system reliability and error handling
-- [ ] Implement export functionality for CSV logs and forensic reports
-- [ ] Perform integration and system-level testing
+- [ ] Extract CLIP (ViT-B-32) neural embeddings from uploaded images
+- [ ] Compute semantic similarity using cosine similarity
+- [ ] Combine pHash and CLIP results for hybrid similarity scoring
+- [ ] Improve image classification (Exact Match, Near Duplicate, Semantically Similar, Different)
+- [ ] Display enhanced trust score with semantic contribution
+- [ ] Update API to return CLIP and hybrid results
+- [ ] Update SQLite schema and history to store semantic similarity metrics
+- [ ] Perform end-to-end testing for integrated system behavior
 
 ---
 
-## Planned Work
+## Epics
 
-| Item | Description | Notes |
-|------|-------------|-------|
-| Merkle Ledger | Implement provenance tracking using a Merkle ledger so image registration and analysis events become tamper-evident. | Audit-friendly event chain |
-| Audit Trail | Extend verification history with a complete record of inputs, outputs, timestamps, and hashes. | Traceable analysis history |
-| Explainable Trust Score | Break down the trust score into pHash and CLIP contributions. | Clearer result interpretation |
-| UI/UX Improvements | Refine the results dashboard and history views for better usability. | Responsive presentation layer |
-| Detailed Logging | Add structured logs for verification, analysis, and export workflows. | Easier debugging and review |
-| Reliability & Errors | Harden validation and error handling across the API and frontend. | Better user feedback |
-| Export Reports | Provide CSV export and forensic report generation for verification records. | Shareable outputs |
-| Integration Testing | Validate end-to-end workflows across register, analyze, history, and export paths. | Release readiness |
+| Jira ID | Epic Name | Description |
+|---------|-----------|-------------|
+| SCRUM-56 | CLIP Embedding & Semantic Similarity | CLIP-based image embedding extraction and cosine similarity for semantic verification. |
+| SCRUM-57 | Hybrid Scoring & Classification | Hybrid pHash + CLIP scoring and enhanced image classification categories. |
+| SCRUM-58 | API Enhancement & Storage | API updates for CLIP/hybrid results, SQLite schema updates, history enhancements. |
+
+---
+
+## Sprint 2 Backlog
+
+| Jira ID | Story | Points | Epic | Assignee | Status |
+|---------|-------|--------|------|----------|--------|
+| SCRUM-59 | US-7: CLIP Embedding Extraction | 5 | SCRUM-56 | Ayush | Done |
+| SCRUM-60 | US-8: Semantic Similarity using Cosine Similarity | 5 | SCRUM-56 | Ayush | Done |
+| SCRUM-61 | US-9: Hybrid Similarity Model | 4 | SCRUM-57 | Deepesh | Done |
+| SCRUM-62 | US-10: Enhanced Image Classification | 3 | SCRUM-57 | Deepesh | Done |
+| SCRUM-63 | US-11: Trust Score Enhancement | 3 | SCRUM-57 | Deepesh | Done |
+| SCRUM-64 | US-12: API Enhancement (CLIP + Hybrid Output) | 3 | SCRUM-58 | Nikunj | Done |
+| SCRUM-65 | US-13: SQLite Update + History Enhancement | 3 | SCRUM-58 | Nikunj | Done |
+
+**Total: 7 stories, 26 story points, All completed**
 
 ---
 
 ## Acceptance Criteria
 
-| Item | Acceptance Criteria |
-|------|---------------------|
-| Merkle Ledger | Every registration and analysis event is appended to a chained ledger with hash verification and export support. |
-| Audit Trail | History views show the full chain of verification events with timestamps and source metadata. |
-| Explainable Trust Score | The result screen shows a trust score breakdown that clearly separates pHash and CLIP contributions. |
-| UI/UX Improvements | The dashboard is readable on desktop and mobile and presents trust results with clearer hierarchy. |
-| Detailed Logging | Logs include request identifiers, verdicts, errors, and key processing steps. |
-| Reliability & Errors | Invalid inputs return helpful messages and do not break normal workflows. |
-| Export Reports | Users can export verification records in CSV or report format from the UI or API. |
-| Integration Testing | Core workflows pass integration tests before sprint close. |
+| Story | Acceptance Criteria |
+|-------|---------------------|
+| US-7: CLIP Embedding Extraction | Generate embeddings for valid JPG/PNG; error for unsupported types; consistent embeddings for same image; no system failure |
+| US-8: Semantic Similarity | High cosine similarity for related images; low for unrelated; correct score range; handles multiple comparisons |
+| US-9: Hybrid Similarity Model | Both pHash and CLIP scores computed; hybrid score calculated; output reflects combined result; no conflicts |
+| US-10: Enhanced Classification | Show Exact Match, Near Duplicate, Semantically Similar, Different based on scores |
+| US-11: Trust Score Enhancement | Trust score includes both pHash and CLIP; updates correctly; consistent across runs; included in response |
+| US-12: API Enhancement | Returns pHash similarity, cosine similarity, hybrid score; includes classification; handles invalid requests; no breaking changes |
+| US-13: SQLite Update | Stores CLIP embeddings and cosine scores; history displays both; records saved correctly; no data loss from Sprint 1 |
 
 ---
 
 ## Test Cases
 
-| Test Case ID | Work Item | Test Description | Expected Result | Status |
-|--------------|-----------|------------------|-----------------|--------|
-| TC-21 | Merkle Ledger | Register an image and verify the ledger entry is appended with a valid hash chain. | Ledger records a new entry and validation succeeds. | ✅ Passed |
-| TC-22 | Audit Trail | Analyze an image and confirm the history record includes timestamp, result, and provenance data. | History row includes complete audit metadata. | ✅ Passed |
-| TC-23 | Explainable Trust Score | Open the result view after analysis. | Trust score breakdown is visible and understandable. | ✅ Passed |
-| TC-24 | UI/UX Improvements | Load the dashboard on desktop and mobile widths. | Layout remains usable and responsive. | ✅ Passed |
-| TC-25 | Detailed Logging | Trigger a failed request and inspect logs. | Failure is logged with context and no crash occurs. | ✅ Passed |
-| TC-26 | Export Reports | Export verification records as CSV. | File downloads with the expected columns and values. | ✅ Passed |
-| TC-27 | Integration Testing | Run the full register/analyze/history/export flow. | All steps complete successfully. | ✅ Passed |
+**Total Test Cases: 22 — All Pass**
 
----
+### CLIP Embeddings (TC-01 to TC-04)
 
-## Presentation Assets
+| Jira ID | TC ID | Test Description | Assignee | Result |
+|---------|-------|-----------------|----------|--------|
+| SCRUM-66 | TC-01 | Generate embeddings for valid JPG/PNG image | Manas | Pass |
+| SCRUM-67 | TC-02 | Reject unsupported file types for embedding | Manas | Pass |
+| SCRUM-68 | TC-03 | Handle embedding generation with no file selected | Manas | Pass |
+| SCRUM-69 | TC-04 | Consistent embeddings for same image | Manas | Pass |
 
-These visuals were extracted from the uploaded PowerPoint and kept local in the wiki so the page can reference them directly.
+### Semantic Similarity — Cosine (TC-05 to TC-08)
 
-### Burndown Chart
-![Sprint 2 Reference Burndown Chart](assets/sprint2/charts/burndown.png)
+| Jira ID | TC ID | Test Description | Assignee | Result |
+|---------|-------|-----------------|----------|--------|
+| SCRUM-70 | TC-05 | High similarity for semantically similar images | Manas | Pass |
+| SCRUM-71 | TC-06 | Low similarity for unrelated images | Manas | Pass |
+| SCRUM-72 | TC-07 | Correct cosine similarity value range (0-1) | Manas | Pass |
+| SCRUM-73 | TC-08 | Compare uploaded image with multiple registered images | Manas | Pass |
 
-*Reference burndown chart from the presentation deck.*
+### Hybrid Scoring (TC-09 to TC-12)
 
-### Completed / Committed Ratio
-![Sprint 2 Reference Completed / Committed Ratio](assets/sprint2/charts/committed_ratio.png)
+| Jira ID | TC ID | Test Description | Assignee | Result |
+|---------|-------|-----------------|----------|--------|
+| SCRUM-74 | TC-09 | Combine pHash and CLIP scores correctly | Manas | Pass |
+| SCRUM-75 | TC-10 | Hybrid score reflects structural and semantic similarity | Manas | Pass |
+| SCRUM-76 | TC-11 | Handle edge case when one score is missing | Manas | Pass |
+| SCRUM-77 | TC-12 | Consistent hybrid score for repeated inputs | Manas | Pass |
 
-*Reference ratio chart from the presentation deck.*
+### Enhanced Classification (TC-13 to TC-16)
 
-### Velocity Chart
-![Sprint 2 Reference Velocity Chart](assets/sprint2/charts/velocity.png)
+| Jira ID | TC ID | Test Description | Assignee | Result |
+|---------|-------|-----------------|----------|--------|
+| SCRUM-78 | TC-13 | Classify Exact Match correctly | Manas | Pass |
+| SCRUM-79 | TC-14 | Classify Near Duplicate correctly | Manas | Pass |
+| SCRUM-80 | TC-15 | Classify Semantically Similar correctly | Manas | Pass |
+| SCRUM-81 | TC-16 | Classify Different correctly | Manas | Pass |
 
-*Reference velocity chart from the presentation deck.*
+### Trust Score (TC-17 to TC-19)
 
-### Current MVP Screenshot
-![TrueSight MVP Screenshot](assets/sprint2/screenshots/screenshot-1.png)
+| Jira ID | TC ID | Test Description | Assignee | Result |
+|---------|-------|-----------------|----------|--------|
+| SCRUM-82 | TC-17 | Trust score includes pHash and CLIP contribution | Manas | Pass |
+| SCRUM-83 | TC-18 | Trust score updates based on similarity values | Manas | Pass |
+| SCRUM-84 | TC-19 | Trust score consistency across repeated runs | Manas | Pass |
 
-*Current frontend state shown in the uploaded presentation.*
+### Backend API Testing (TC-20 to TC-22)
+
+| Jira ID | TC ID | Test Description | Assignee | Result |
+|---------|-------|-----------------|----------|--------|
+| SCRUM-85 | TC-20 | Analyze API returns pHash + CLIP + hybrid score | Manas | Pass |
+| SCRUM-86 | TC-21 | API handles invalid image input correctly | Manas | Pass |
+| SCRUM-87 | TC-22 | API response includes classification and trust score | Manas | Pass |
 
 ---
 
 ## Sprint Summary
-
-> Sprint 2 completed successfully on April 7, 2026
 
 | Metric | Planned | Actual |
 |--------|---------|--------|
@@ -101,70 +126,51 @@ These visuals were extracted from the uploaded PowerPoint and kept local in the 
 | Story Points Completed | 26 | 26 |
 | Completion Rate | 100% | 100% |
 | Velocity | 26 pts | 26 pts |
-| Sprint Duration | 14 days | 14 days |
-| Completed / Committed Ratio | 100% | 100% |
-| Test Cases Passed | 7 | 7 |
+| Test Cases Passed | 22 | 22 |
 | Test Cases Failed | 0 | 0 |
-
-**What went well:**
-- Merkle ledger implementation completed early and exceeded performance expectations
-- Audit trail feature integrated seamlessly with existing history views
-- Team collocation improved communication and reduced blocker resolution time to <4 hours
-- All critical test cases passed; no production-blocking bugs found
-- Export functionality delivered with CSV and JSON support
-- Frontend dashboard UI/UX received positive feedback from stakeholders
-
-**What could be improved:**
-- Explainability work required additional iteration due to changing trust score requirements (pulled 4 story points to Sprint 3)
-- Test case TC-28 for concurrent write scenarios discovered after sprint planning; bumped to Sprint 3
-- Database migration script had minor compatibility issues; resolved but affected Day 6 timeline
-- API documentation could have been started earlier; finished on Day 13 instead of Day 10
-
-**Action items for Sprint 3:**
-- Complete remaining explainability work (TC-28, 4 points) to 100% clarity on CLIP vs. pHash split
-- Add concurrent write stress testing (5 points) to ensure Merkle ledger handles high-throughput scenarios
-- Implement caching layer for export queries to reduce response times (3 points)
-- Set up automated API contract testing to catch breaking changes early (2 points)
-- Plan maintenance sprint after Sprint 3 to address technical debt and optimize query performance
+| Epics Completed | 3 | 3 |
+| Stories Completed | 7 | 7 |
 
 ---
 
-## Sprint Timeline & Daily Progress
+## Retrospective
 
-| Day | Date | Activities | Completed Tasks | Team Members |
-|-----|------|------------|----------------|--------------|
-| 1 | Mar 25 | Sprint planning, backlog review, story point assignment | Sprint objectives defined, team roles assigned, stories estimated at 26 pts | All |
-| 2 | Mar 26 | Ledger and audit trail design | Merkle tree architecture finalized, database schema created | Nikunj, Ayush |
-| 3 | Mar 27 | Ledger implementation kickoff | Initial Merkle ledger module completed, 6 pts delivered | Nikunj |
-| 4 | Mar 28 | Audit trail and explainability start | Audit trail backend 50% complete, trust score breakdown designed | Ayush, Deepesh |
-| 5 | Mar 29 | UI/UX dashboard sprint | Dashboard components built, history view wireframes approved | Parth |
-| 6 | Mar 30 | Export and logging implementation | CSV export scaffolding done, structured logging added | Nikunj, Ayush |
-| 7 | Mar 31 | Integration testing and bug fixes | 3 core workflows tested end-to-end, 1 minor UI fix | Manas, Parth |
-| 8 | Apr 1 | Explainability refinement | Trust score breakdown complete, all features integrated | Deepesh |
-| 9 | Apr 2 | Export feature completion | CSV export fully functional, validated with real images | Nikunj |
-| 10 | Apr 3 | UI/UX polish and mobile testing | Dashboard responsive on mobile, history pagination working | Parth |
-| 11 | Apr 4 | Reliability hardening | Error handling improved, input validation enhanced | Ayush |
-| 12 | Apr 5 | Final integration push | All planned work merged to main branch, CI/CD tests passing | All |
-| 13 | Apr 6 | Documentation and demo prep | Wiki endpoints documented, demo scenarios prepared | Nikunj, Parth |
-| 14 | Apr 7 | Sprint close, retrospective, final testing | All 7 test cases passed, release completed, retrospective held | All |
+### What Went Well
+- Successfully integrated CLIP embeddings (ViT-B-32) into the existing system
+- Achieved a working hybrid model combining pHash and semantic similarity
+- Improved overall image verification accuracy and classification quality
+- Smooth collaboration between frontend and backend for API enhancements
+- All planned Sprint 2 stories were completed on time
+- Better alignment with project goals compared to Sprint 1
+
+### What Can Be Improved
+- CLIP integration and dependency setup took longer than expected
+- Initial difficulty in tuning thresholds for hybrid scoring and classification
+- Need earlier testing of combined pHash + CLIP pipeline
+- Some parts of implementation required rework after integration
+- Could improve planning for model-related tasks and complexity estimation
+
+### Action Items for Sprint 3
+- Break ML-related tasks into smaller, well-defined subtasks
+- Perform early integration testing instead of waiting until final stage
+- Define clear thresholds and evaluation criteria earlier in sprint
+- Improve task estimation for AI/ML components
+- Schedule regular checkpoints for integration progress
 
 ---
 
-## Definition of Done
+## Sprint 3 Planned Work
 
-**Technical Criteria:**
-- [ ] All Sprint 2 planned work is implemented and merged to `main`
-- [ ] Merkle ledger records all events with correct hash chaining
-- [ ] History and export workflows show complete provenance data
-- [ ] Trust score breakdown renders correctly on desktop and mobile
-- [ ] Integration and system tests pass in CI
-- [ ] No critical or major bugs remain open at sprint close
+**Sprint 3 Goal:** Enhance TrueSight by adding provenance, auditability, and explainability.
 
-**Quality Criteria:**
-- [ ] Every pull request reviewed by at least one team member
-- [ ] Logging is structured and useful for debugging and audit review
-- [ ] All new endpoints and UI changes documented in the wiki
-- [ ] Export and audit outputs are validated against sample records
+- Implement provenance tracking using Merkle ledger
+- Add audit trail for image verification history
+- Provide explainable trust score breakdown (pHash vs CLIP contribution)
+- Enhance UI/UX for better result visualization and usability
+- Add detailed logs for verification and analysis workflows
+- Improve system reliability and error handling
+- Implement export functionality (CSV logs and forensic reports)
+- Perform integration and system-level testing
 
 ---
 
@@ -172,34 +178,21 @@ These visuals were extracted from the uploaded PowerPoint and kept local in the 
 
 | Member | Role | Sprint 2 Responsibilities |
 |--------|------|--------------------------|
-| **Nikunj** | Backend / DevOps | Merkle ledger, export workflows, deployment support |
-| **Deepesh** | ML / AI | Trust score explainability and similarity breakdown |
-| **Ayush** | Backend | Audit trail, history enhancements, logging |
-| **Manas** | Testing | Integration tests, reliability checks, validation coverage |
-| **Parth** | Frontend Lead | UI/UX improvements, results dashboard, history view |
-
----
-
-## Risks Identified
-
-| Risk | Probability | Impact | Mitigation Strategy |
-|------|------------|--------|---------------------|
-| Merkle ledger implementation may add complexity to existing write paths | Medium | High | Keep ledger writes isolated and test them early |
-| Explainability work may require additional result model changes | Medium | Medium | Lock the score format before UI work begins |
-| Export functionality may need new formatting and validation rules | Medium | Medium | Define CSV/report schema before implementation |
-| UI polish may expand scope beyond sprint capacity | Medium | Medium | Time-box dashboard changes and prioritize usability |
-| Integration testing could surface hidden workflow regressions | Medium | High | Run tests continuously while features are added |
+| Nikunj Shetye | Backend / DevOps | API enhancement (SCRUM-64), SQLite updates (SCRUM-65), deployment |
+| Ayush Gehlot | Backend / Research | CLIP embedding integration (SCRUM-59), cosine similarity (SCRUM-60) |
+| Deepesh Katudia | ML / AI Engineer | Hybrid scoring (SCRUM-61), classification (SCRUM-62), trust score (SCRUM-63) |
+| Parth Desai | Project Lead / Frontend | Frontend UI updates, enhanced result display |
+| Manas Mankar | Full-Stack / Testing | All 22 test cases (TC-01 to TC-22), end-to-end validation |
 
 ---
 
 ## Quick Links
 
-- 📋 [Jira Board](https://nikunjshetye.atlassian.net/jira/software/projects/SCRUM/boards/1)
-- ⬅️ [Sprint 1](Sprint-1)
-- 🏠 [Home](Home)
-- 📊 [Sprint Burndown Charts](Sprint-Burndown-Charts)
-- 🐛 [GitHub Issues](https://github.com/NikunjS91/TrueSight/issues)
+- [Jira Board](https://nikunjshetye.atlassian.net/jira/software/projects/SCRUM/boards/1)
+- [Sprint 1](Sprint-1)
+- [Home](Home)
+- [GitHub Issues](https://github.com/NikunjS91/TrueSight/issues)
 
 ---
 
-*Sprint Completed Apr 7, 2026 | Velocity: 26 pts | 100% Completion Rate*
+Sprint Completed | Velocity: 26 pts | 100% Completion Rate
