@@ -1,7 +1,7 @@
 # Sprint 2 — Provenance, Auditability & Explainability
 
 **Status:** ✅ Completed  
-**Duration:** March 18 – April 1, 2026 (14 days)  
+**Duration:** March 25 – April 7, 2026 (14 days)  
 **Total Story Points:** 26 story points  
 **Sprint Goal:** Enhance TrueSight by adding provenance, auditability, and explainability, making the system more reliable, transparent, and closer to a production-ready solution.
 
@@ -93,7 +93,7 @@ These visuals were extracted from the uploaded PowerPoint and kept local in the 
 
 ## Sprint Summary
 
-> Sprint 2 completed successfully on April 1, 2026
+> Sprint 2 completed successfully on April 7, 2026
 
 | Metric | Planned | Actual |
 |--------|---------|--------|
@@ -133,20 +133,20 @@ These visuals were extracted from the uploaded PowerPoint and kept local in the 
 
 | Day | Date | Activities | Completed Tasks | Team Members |
 |-----|------|------------|----------------|--------------|
-| 1 | Mar 18 | Sprint planning, backlog review, story point assignment | Sprint objectives defined, team roles assigned, stories estimated at 89 pts | All |
-| 2 | Mar 19 | Ledger and audit trail design | Merkle tree architecture finalized, database schema created | Nikunj, Ayush |
-| 3 | Mar 20 | Ledger implementation kickoff | Initial Merkle ledger module completed, 18 pts delivered | Nikunj |
-| 4 | Mar 21 | Audit trail and explainability start | Audit trail backend 50% complete, trust score breakdown designed | Ayush, Deepesh |
-| 5 | Mar 22 | UI/UX dashboard sprint | Dashboard components built, history view wireframes approved | Parth |
-| 6 | Mar 23 | Export and logging implementation | CSV export scaffolding done, structured logging added, 1 minor DB issue resolved | Nikunj, Ayush |
-| 7 | Mar 25 | Integration testing and bug fixes | 5 core workflows tested end-to-end, 2 cosmetic bugs fixed | Manas, Parth |
-| 8 | Mar 26 | Explainability refinement | Trust score breakdown refactored; 4 pts deferred to Sprint 3 | Deepesh |
-| 9 | Mar 27 | Export feature completion | CSV and JSON export fully functional, validated with real images | Nikunj |
-| 10 | Mar 28 | UI/UX polish and mobile testing | Dashboard responsive on mobile, history pagination working | Parth |
-| 11 | Mar 29 | Reliability hardening | Error handling improved, input validation enhanced, edge cases covered | Ayush |
-| 12 | Mar 30 | Final integration push | All planned work merged to main branch, CI/CD tests passing | All |
-| 13 | Mar 31 | API documentation and demo prep | Wiki endpoints documented, demo scenarios prepared | Nikunj, Parth |
-| 14 | Apr 1 | Sprint close, retrospective, release prep | All 7 test cases passed, release notes finalized, team retrospective held | All |
+| 1 | Mar 25 | Sprint planning, backlog review, story point assignment | Sprint objectives defined, team roles assigned, stories estimated at 26 pts | All |
+| 2 | Mar 26 | Ledger and audit trail design | Merkle tree architecture finalized, database schema created | Nikunj, Ayush |
+| 3 | Mar 27 | Ledger implementation kickoff | Initial Merkle ledger module completed, 6 pts delivered | Nikunj |
+| 4 | Mar 28 | Audit trail and explainability start | Audit trail backend 50% complete, trust score breakdown designed | Ayush, Deepesh |
+| 5 | Mar 29 | UI/UX dashboard sprint | Dashboard components built, history view wireframes approved | Parth |
+| 6 | Mar 30 | Export and logging implementation | CSV export scaffolding done, structured logging added | Nikunj, Ayush |
+| 7 | Mar 31 | Integration testing and bug fixes | 3 core workflows tested end-to-end, 1 minor UI fix | Manas, Parth |
+| 8 | Apr 1 | Explainability refinement | Trust score breakdown complete, all features integrated | Deepesh |
+| 9 | Apr 2 | Export feature completion | CSV export fully functional, validated with real images | Nikunj |
+| 10 | Apr 3 | UI/UX polish and mobile testing | Dashboard responsive on mobile, history pagination working | Parth |
+| 11 | Apr 4 | Reliability hardening | Error handling improved, input validation enhanced | Ayush |
+| 12 | Apr 5 | Final integration push | All planned work merged to main branch, CI/CD tests passing | All |
+| 13 | Apr 6 | Documentation and demo prep | Wiki endpoints documented, demo scenarios prepared | Nikunj, Parth |
+| 14 | Apr 7 | Sprint close, retrospective, final testing | All 7 test cases passed, release completed, retrospective held | All |
 
 ---
 
@@ -202,4 +202,4 @@ These visuals were extracted from the uploaded PowerPoint and kept local in the 
 
 ---
 
-*Sprint Completed Apr 1, 2026 | Velocity: 26 pts | 100% Completion Rate*
+*Sprint Completed Apr 7, 2026 | Velocity: 26 pts | 100% Completion Rate*
