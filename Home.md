@@ -242,6 +242,7 @@ graph TB
 - 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHDYUmR4Eg/NU70HWq22L1khh17l4OY3A/edit)
 - 📹 [Watch Sprint 1 Presentation Video on YouTube](https://youtu.be/WmrIO9wuIxM)
 - 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-1)
+- [Watch Sprint 2 Demonstration on YouTube](https://youtu.be/hm0O3eyO1kk)
 
 ### Sprint 2 Presentation
 > 🔄 In Progress — March 18 – April 1, 2026
@@ -249,7 +250,8 @@ graph TB
 - 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHGASS2kEU/hxQzesJdpH6C6AZ0NoZYcQ/edit)
 - 📹 [Watch Sprint 2 Presentation Video on YouTube](https://www.youtube.com/watch?v=WmrIO9wuIxM)
 - 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-2)
-
+- [Watch Sprint 1 Demonstration on YouTube](https://youtu.be/hm0O3eyO1kk)
+- 
 ---
 
 **Repository:** https://github.com/NikunjS91/TrueSight  
