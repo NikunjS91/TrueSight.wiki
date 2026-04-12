@@ -251,7 +251,6 @@ graph TB
 - 📹 [Watch Sprint 2 Presentation Video on YouTube](https://www.youtube.com/watch?v=WmrIO9wuIxM)
 - 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-2)
 - [Watch Sprint 2 Demonstration on YouTube](https://youtu.be/hm0O3eyO1kk)
-- 
 ---
 
 **Repository:** https://github.com/NikunjS91/TrueSight  
