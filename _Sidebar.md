@@ -21,6 +21,7 @@
 - [📊 Sprint Burndown Charts](Sprint-Burndown-Charts)
 - [🔵 Sprint 1](Sprint-1) *(Completed)*
 - [🔄 Sprint 2](Sprint-2) *(Completed)*
+- [🏁 Sprint 3](Sprint-3(Final-Sprint)) *(Final Sprint — Completed)*
 
 ### Documentation
 - [📂 Repository](https://github.com/NikunjS91/TrueSight)

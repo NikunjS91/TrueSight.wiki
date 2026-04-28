@@ -245,12 +245,19 @@ graph TB
 - [Watch Sprint 1 Demonstration on YouTube](https://youtu.be/hm0O3eyO1kk)
 
 ### Sprint 2 Presentation
-> 🔄 In Progress — March 18 – April 1, 2026
+> ✅ Completed — March 25 – April 7, 2026
 
 - 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHGASS2kEU/hxQzesJdpH6C6AZ0NoZYcQ/edit)
 - 📹 [Watch Sprint 2 Presentation Video on YouTube](https://www.youtube.com/watch?v=WmrIO9wuIxM)
 - 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-2)
 - [Watch Sprint 2 Demonstration on YouTube](https://youtu.be/hm0O3eyO1kk)
+
+### Sprint 3 Presentation (Final Sprint)
+> ✅ Completed — Final MVP Delivered
+
+- 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-3(Final-Sprint))
+- 🌐 [Live Frontend](https://frontend-lac-eight-77.vercel.app)
+- 🔗 [Live Backend API](https://truesight-backend-lw79.onrender.com/health)
 ---
 
 **Repository:** https://github.com/NikunjS91/TrueSight  
@@ -282,5 +289,5 @@ This project is developed for educational purposes as part of the CS691 Capstone
 *🔍 TrueSight - AI-Powered Image Authenticity Verification*  
 *Combating deepfakes and misinformation through multi-layered detection*  
 
-*Last Updated: March 11, 2026 | Sprint 2 - In Progress*  
+*Last Updated: April 28, 2026 | Sprint 3 - Final MVP Delivered*  
 *Page maintained by: TrueSight Development Team*
