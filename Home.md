@@ -287,8 +287,8 @@ reference via `https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/i
 | 📖 Installation Manual | TODO_INSTALLATION_MANUAL_URL <!-- TODO: Link or note where this lives. The README in the main repo may already cover this. --> |
 | 👥 User Guide | TODO_USER_GUIDE_URL <!-- TODO: How to register and analyze images, how to read results --> |
 | 🔌 API Documentation (Live) | <https://truesight-backend-lw79.onrender.com/docs> |
-| 🚀 Deployment Manual | TODO_DEPLOYMENT_MANUAL_URL <!-- TODO: Vercel + Render setup, FRONTEND_ORIGINS env var, Render Free tier RGB fallback notes --> |
-| 📄 Technical Paper | TODO_TECHNICAL_PAPER_URL <!-- TODO: IEEE/ACM-format research paper covering the CIFAKE evaluation; pHash vs CLIP vs hybrid P/R/F1 results --> |
+| 🚀 Deployment Manual | [TrueSight-Deployment-Manual.docx](docs/manuals/TrueSight-Deployment-Manual.docx) |
+| 📄 Technical Paper | [TrueSight-Technical-Paper.pdf](docs/papers/TrueSight-Technical-Paper.pdf) |
 | 🤝 Team Working Agreement | TODO_TEAM_WORKING_AGREEMENT_URL <!-- TODO: Sprint 0 marked this "In Progress"; finalize and link --> |
 
 ---
@@ -310,8 +310,7 @@ reference via `https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/i
 > ✅ Completed — March 25 – April 7, 2026
 
 - 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHGASS2kEU/hxQzesJdpH6C6AZ0NoZYcQ/edit)
-<!-- TODO: Replace with the actual Sprint 2 presentation video URL. The current link is a dupe of Sprint 1. -->
-- 📹 [Watch Sprint 2 Presentation Video on YouTube](TODO_SPRINT2_PRESENTATION_VIDEO_URL)
+- 📹 [Watch Sprint 2 Presentation Video](assets/sprint2/videos/sprint-2-presentation.mp4)
 - 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-2)
 <!-- TODO: Replace with the actual Sprint 2 demonstration video URL. The current link is a dupe of Sprint 1. -->
 - [Watch Sprint 2 Demonstration on YouTube](TODO_SPRINT2_DEMO_VIDEO_URL)
