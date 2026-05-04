@@ -4,6 +4,23 @@
 
 ---
 
+## ✅ Final MVP — Delivered
+
+**Status:** Sprint 3 complete · 100% completion rate across all four sprints · 75 story points delivered (4 + 21 + 26 + 28 minus the Sprint 0 task-count) · 58 test cases passing
+
+| Resource | Link |
+| --- | --- |
+| 🌐 Live Frontend (Vercel) | <https://frontend-lac-eight-77.vercel.app> |
+| 🔗 Live Backend API (Render) | <https://truesight-backend-lw79.onrender.com/health> |
+| 📚 Interactive API Docs (Swagger) | <https://truesight-backend-lw79.onrender.com/docs> |
+| 📹 Final MVP Demo Video | TODO_FINAL_MVP_DEMO_URL <!-- TODO: Record a 3–5 min walkthrough showing register → analyze (exact match) → analyze (different) → history view --> |
+| 📂 Source Repository | <https://github.com/NikunjS91/TrueSight> |
+| 📋 Final Sprint Wiki | [Sprint 3 — Provenance, Auditability & Final MVP](https://github.com/NikunjS91/TrueSight/wiki/Sprint-3(Final-Sprint)) |
+
+> **TODO:** Add one screenshot of the deployed analysis-results card here, showing pHash sim, CLIP sim, hybrid score, verdict, and tags side-by-side. Commit the screenshot to `docs/images/screenshots/` in the main repo and reference via `raw.githubusercontent.com/...`.
+
+---
+
 ## Problem Statement
 
 In 2026, AI-generated images are indistinguishable from real photographs. Tools like Midjourney, DALL-E, and Stable Diffusion can create photorealistic images in seconds, while sophisticated editing software enables seamless manipulation of authentic photos. This technological advancement has created a crisis in media authenticity across journalism, legal proceedings, scientific research, and social media.
@@ -33,17 +50,32 @@ Implements a cryptographic audit trail where every registration and analysis is 
 
 ### Trust Score Calculation
 
-TrueSight combines all three methods into a weighted trust score (0-100):
+TrueSight produces a hybrid score combining structural and semantic similarity:
+
 ```
-Trust Score = (CLIP Similarity × 50%) + (pHash Similarity × 30%) + 
-              (Ledger Presence × 10%) + (Age Factor × 10%)
+hybrid_score = 0.55 × pHash_similarity + 0.45 × CLIP_similarity
 ```
 
-Based on this score, the system returns one of four verdicts:
-- **Authentic (>85):** High confidence the image matches a registered original
-- **Suspicious (70-85):** Possible minor edits or compression artifacts
-- **Manipulated (<70):** Significant differences from registered original
-- **Unregistered:** No matching original found in the system
+Every `/analyze` response surfaces four signals so the score is fully explainable:
+
+| Signal | Source | What It Captures |
+| --- | --- | --- |
+| **pHash similarity** | DCT-based perceptual hash | Structural / pixel-level similarity |
+| **CLIP similarity** | OpenCLIP ViT-B-32 cosine similarity | Semantic / content-level similarity |
+| **Hybrid score** | `0.55 × pHash + 0.45 × CLIP` | Combined confidence (0–1) |
+| **Verdict** | Threshold rules over the signals above | Final classification (see below) |
+
+The Merkle ledger records every registration and analysis with SHA-256, providing a tamper-evident audit trail; it is not a weighted input to the score itself.
+
+Verdicts are assigned by threshold rules in this priority order:
+
+| Condition | Verdict |
+| --- | --- |
+| No registrations exist in database | `not_registered` |
+| pHash ≥ 0.98 AND CLIP ≥ 0.98 | `exact_match` |
+| hybrid ≥ 0.88 OR pHash ≥ 0.90 | `near_duplicate` |
+| CLIP ≥ 0.85 | `semantically_similar` |
+| Otherwise | `different` |
 
 ---
 
@@ -204,6 +236,23 @@ graph TB
 
 ## Team Members
 
+<!--
+NOTE: The five team photos below already use the permanent
+`github.com/user-attachments/assets/<uuid>` URL format — these do NOT expire,
+unlike the older `private-user-images.githubusercontent.com/...?jwt=...` form.
+
+To add or replace a photo in the future, follow the same pattern:
+  1. Drag the image into a GitHub issue/comment text box. GitHub uploads it
+     and inserts a `https://github.com/user-attachments/assets/<uuid>` URL.
+  2. Copy that URL into the table cell below as the `<img src="...">`.
+  3. Do NOT use `private-user-images.githubusercontent.com/...` URLs — they
+     contain short-lived JWT tokens that expire and break the image.
+
+Alternative: commit photos to `docs/images/team/` in the main repo and
+reference via `https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/images/team/<filename>`
+(same pattern as the banner image at the top of this page).
+-->
+
 | Photo | Name | Role | Email | GitHub |
 |-------|------|------|-------|--------|
 | <img src="https://github.com/user-attachments/assets/41f303b8-ce6e-4805-ad26-dfae9fa35632" width="80" style="border-radius: 50%;" /> | **Parth Desai** | Project Lead / Frontend Developer / UI/UX | parth.pb28@gmail.com | [@ParthDesaiiiiii](https://github.com/ParthDesaiiiiii) |
@@ -231,6 +280,19 @@ graph TB
 
 ---
 
+## Documentation
+
+| Document | Link |
+| --- | --- |
+| 📖 Installation Manual | TODO_INSTALLATION_MANUAL_URL <!-- TODO: Link or note where this lives. The README in the main repo may already cover this. --> |
+| 👥 User Guide | TODO_USER_GUIDE_URL <!-- TODO: How to register and analyze images, how to read results --> |
+| 🔌 API Documentation (Live) | <https://truesight-backend-lw79.onrender.com/docs> |
+| 🚀 Deployment Manual | TODO_DEPLOYMENT_MANUAL_URL <!-- TODO: Vercel + Render setup, FRONTEND_ORIGINS env var, Render Free tier RGB fallback notes --> |
+| 📄 Technical Paper | TODO_TECHNICAL_PAPER_URL <!-- TODO: IEEE/ACM-format research paper covering the CIFAKE evaluation; pHash vs CLIP vs hybrid P/R/F1 results --> |
+| 🤝 Team Working Agreement | TODO_TEAM_WORKING_AGREEMENT_URL <!-- TODO: Sprint 0 marked this "In Progress"; finalize and link --> |
+
+---
+
 ## Presentations
 
 ### Sprint 0 Presentation
@@ -248,14 +310,19 @@ graph TB
 > ✅ Completed — March 25 – April 7, 2026
 
 - 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHGASS2kEU/hxQzesJdpH6C6AZ0NoZYcQ/edit)
-- 📹 [Watch Sprint 2 Presentation Video on YouTube](https://www.youtube.com/watch?v=WmrIO9wuIxM)
+<!-- TODO: Replace with the actual Sprint 2 presentation video URL. The current link is a dupe of Sprint 1. -->
+- 📹 [Watch Sprint 2 Presentation Video on YouTube](TODO_SPRINT2_PRESENTATION_VIDEO_URL)
 - 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-2)
-- [Watch Sprint 2 Demonstration on YouTube](https://youtu.be/hm0O3eyO1kk)
+<!-- TODO: Replace with the actual Sprint 2 demonstration video URL. The current link is a dupe of Sprint 1. -->
+- [Watch Sprint 2 Demonstration on YouTube](TODO_SPRINT2_DEMO_VIDEO_URL)
 
 ### Sprint 3 Presentation (Final Sprint)
 > ✅ Completed — Final MVP Delivered
 
 - 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-3(Final-Sprint))
+- 🎤 [View Presentation Slides on Canva](TODO_SPRINT3_CANVA_URL) <!-- TODO: Add Sprint 3 Canva slides URL -->
+- 📹 [Watch Sprint 3 Presentation Video on YouTube](TODO_SPRINT3_PRESENTATION_VIDEO_URL) <!-- TODO: Add Sprint 3 presentation video URL -->
+- [Watch Sprint 3 Demonstration on YouTube](TODO_SPRINT3_DEMO_VIDEO_URL) <!-- TODO: Add Sprint 3 demo video URL -->
 - 🌐 [Live Frontend](https://frontend-lac-eight-77.vercel.app)
 - 🔗 [Live Backend API](https://truesight-backend-lw79.onrender.com/health)
 ---
@@ -269,7 +336,7 @@ graph TB
 
 **Repository:** https://github.com/NikunjS91/TrueSight  
 **Wiki Home:** https://github.com/NikunjS91/TrueSight/wiki  
-**Live Demo:** [Coming Soon]  
+**Live Demo:** [Frontend on Vercel](https://frontend-lac-eight-77.vercel.app) | [Backend Health Check](https://truesight-backend-lw79.onrender.com/health)  
 
 **Contact:**  
 📧 Project Lead: parth.pb28@gmail.com (Parth Desai)  
@@ -289,5 +356,5 @@ This project is developed for educational purposes as part of the CS691 Capstone
 *🔍 TrueSight - AI-Powered Image Authenticity Verification*  
 *Combating deepfakes and misinformation through multi-layered detection*  
 
-*Last Updated: April 28, 2026 | Sprint 3 - Final MVP Delivered*  
+*Last Updated: May 4, 2026 | Sprint 3 - Final MVP Delivered*  
 *Page maintained by: TrueSight Development Team*
