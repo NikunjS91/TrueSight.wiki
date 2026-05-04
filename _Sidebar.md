@@ -24,6 +24,9 @@
 - [🏁 Sprint 3](Sprint-3(Final-Sprint)) *(Final Sprint — Completed)*
 
 ### Documentation
+- [📖 Installation Manual](Installation-Manual)
+- [👥 User Guide](User-Guide)
+- [🤝 Team Working Agreement](Team-Working-Agreement)
 - [📂 Repository](https://github.com/NikunjS91/TrueSight)
 - [📊 Project Board](https://github.com/NikunjS91/TrueSight/projects)
 - [🐛 Issues](https://github.com/NikunjS91/TrueSight/issues)

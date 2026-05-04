@@ -204,8 +204,8 @@ flowchart TD
     D --> E[Query database for all registered images]
     E --> F[Compare pHash using Hamming distance]
     F --> G[Compare CLIP embeddings using cosine similarity]
-    G --> H[Calculate weighted trust score<br/>CLIP × 50% + pHash × 30% + Ledger × 10% + Age × 10%]
-    H --> I[Determine verdict based on score<br/>>85: Authentic<br/>70-85: Suspicious<br/><70: Manipulated<br/>No match: Unregistered]
+    G --> H[Calculate hybrid score<br/>0.55 × pHash + 0.45 × CLIP]
+    H --> I[Determine verdict by threshold rules<br/>pHash≥0.98 AND CLIP≥0.98: exact_match<br/>hybrid≥0.88 OR pHash≥0.90: near_duplicate<br/>CLIP≥0.85: semantically_similar<br/>otherwise: different<br/>no registrations: not_registered]
     I --> J[Store analysis in database]
     J --> K[Record event in Merkle ledger]
     K --> L[Return results to frontend]
@@ -284,12 +284,12 @@ reference via `https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/i
 
 | Document | Link |
 | --- | --- |
-| 📖 Installation Manual | TODO_INSTALLATION_MANUAL_URL <!-- TODO: Link or note where this lives. The README in the main repo may already cover this. --> |
-| 👥 User Guide | TODO_USER_GUIDE_URL <!-- TODO: How to register and analyze images, how to read results --> |
+| 📖 Installation Manual | [Installation-Manual](Installation-Manual) |
+| 👥 User Guide | [User-Guide](User-Guide) |
 | 🔌 API Documentation (Live) | <https://truesight-backend-lw79.onrender.com/docs> |
 | 🚀 Deployment Manual | [TrueSight-Deployment-Manual.docx](docs/manuals/TrueSight-Deployment-Manual.docx) |
 | 📄 Technical Paper | [TrueSight-Technical-Paper.pdf](docs/papers/TrueSight-Technical-Paper.pdf) |
-| 🤝 Team Working Agreement | TODO_TEAM_WORKING_AGREEMENT_URL <!-- TODO: Sprint 0 marked this "In Progress"; finalize and link --> |
+| 🤝 Team Working Agreement | [Team-Working-Agreement](Team-Working-Agreement) |
 
 ---
 
