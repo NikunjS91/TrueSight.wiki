@@ -319,7 +319,7 @@ reference via `https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/i
 > ✅ Completed — Final MVP Delivered
 
 - 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-3(Final-Sprint))
-- 🎤 [View Presentation Slides on Canva](TODO_SPRINT3_CANVA_URL) <!-- TODO: Add Sprint 3 Canva slides URL -->
+- 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHIwOTQtG8/dS74w2KpZEUh-_Ygp-aKMg/edit)
 - 📹 [Watch Sprint 3 Presentation Video on YouTube](TODO_SPRINT3_PRESENTATION_VIDEO_URL) <!-- TODO: Add Sprint 3 presentation video URL -->
 - [Watch Sprint 3 Demonstration on YouTube](TODO_SPRINT3_DEMO_VIDEO_URL) <!-- TODO: Add Sprint 3 demo video URL -->
 - 🌐 [Live Frontend](https://frontend-lac-eight-77.vercel.app)
