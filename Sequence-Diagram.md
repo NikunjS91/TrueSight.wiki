@@ -8,30 +8,30 @@
 
 ```mermaid
 sequenceDiagram
-    actor User
-    participant FE as React Frontend
-    participant API as FastAPI Backend
-    participant PHASH as pHash Service
-    participant CLIP as CLIP Service
-    participant DB as SQLite Database
-    participant LEDGER as Merkle Ledger
+  actor User
+  participant FE as React Frontend
+  participant API as FastAPI Backend
+  participant PHASH as pHash Service
+  participant CLIP as CLIP Service
+  participant DB as SQLite Database
+  participant LEDGER as Merkle Ledger
 
-    User->>FE: Upload suspicious image
-    FE->>API: POST /analyze (multipart/form-data)
-    API->>PHASH: compute_phash(image)
-    PHASH-->>API: 64-bit hash
-    API->>CLIP: compute_embedding(image)
-    CLIP-->>API: 512-dim vector
-    API->>DB: SELECT * FROM registrations
-    DB-->>API: All registered images
-    API->>API: Hamming distance comparison
-    API->>API: Cosine similarity comparison
-    API->>API: Calculate weighted trust score
-    API->>DB: INSERT INTO analyses
-    API->>LEDGER: record_event(analysis_id)
-    LEDGER-->>API: ledger_hash + merkle_root
-    API-->>FE: JSON response (trust_score, verdict, breakdown)
-    FE-->>User: Display results dashboard
+  User->>FE: Upload suspicious image
+  FE->>API: POST /analyze (multipart/form-data)
+  API->>PHASH: compute_phash(image)
+  PHASH-->>API: 64-bit hash
+  API->>CLIP: compute_embedding(image)
+  CLIP-->>API: 512-dim vector
+  API->>DB: SELECT * FROM registrations
+  DB-->>API: All registered images
+  API->>API: Hamming distance comparison
+  API->>API: Cosine similarity comparison
+  API->>API: Calculate weighted trust score
+  API->>DB: INSERT INTO analyses
+  API->>LEDGER: record_event(analysis_id)
+  LEDGER-->>API: ledger_hash + merkle_root
+  API-->>FE: JSON response (trust_score, verdict, breakdown)
+  FE-->>User: Display results dashboard
 ```
 
 ---

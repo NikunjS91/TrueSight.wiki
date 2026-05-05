@@ -8,36 +8,36 @@
 
 ```mermaid
 erDiagram
-    REGISTRATIONS {
-        int id PK
-        string sha256 UK
-        string phash
-        bytes clip_embedding
-        datetime registered_at
-    }
-    ANALYSES {
-        int id PK
-        string sha256
-        float trust_score
-        string verdict
-        float clip_similarity
-        float phash_similarity
-        int matched_registration_id FK
-        datetime analyzed_at
-    }
-    LEDGER {
-        int id PK
-        string event_type
-        int event_id
-        string sha256_hash
-        string prev_hash
-        string merkle_root
-        datetime timestamp
-    }
+  REGISTRATIONS {
+  int id PK
+  string sha256 UK
+  string phash
+  bytes clip_embedding
+  datetime registered_at
+  }
+  ANALYSES {
+  int id PK
+  string sha256
+  float trust_score
+  string verdict
+  float clip_similarity
+  float phash_similarity
+  int matched_registration_id FK
+  datetime analyzed_at
+  }
+  LEDGER {
+  int id PK
+  string event_type
+  int event_id
+  string sha256_hash
+  string prev_hash
+  string merkle_root
+  datetime timestamp
+  }
 
-    REGISTRATIONS ||--o{ ANALYSES : "matched by"
-    REGISTRATIONS ||--o{ LEDGER : "recorded in"
-    ANALYSES ||--o{ LEDGER : "recorded in"
+  REGISTRATIONS ||--o{ ANALYSES : "matched by"
+  REGISTRATIONS ||--o{ LEDGER : "recorded in"
+  ANALYSES ||--o{ LEDGER : "recorded in"
 ```
 
 ---

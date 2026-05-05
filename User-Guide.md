@@ -1,4 +1,4 @@
-# 👥 User Guide
+# User Guide
 
 A walkthrough of the deployed TrueSight application — how to register original images, analyze suspicious ones, and interpret the results.
 
@@ -24,10 +24,10 @@ Use **Register** when you have an authentic image you want to remember as the "g
 3. Drag-and-drop a JPG or PNG file into the upload area, OR click to browse.
 4. Wait 1–3 seconds for processing.
 5. The result card displays:
-   - ✅ Registration status (`registered` or `already_registered`)
-   - Content SHA-256 (cryptographic fingerprint)
-   - pHash (64-bit perceptual hash)
-   - Embedding backend used (`open_clip_vit_b_32` or `fallback`)
+  - Registration status (`registered` or `already_registered`)
+  - Content SHA-256 (cryptographic fingerprint)
+  - pHash (64-bit perceptual hash)
+  - Embedding backend used (`open_clip_vit_b_32` or `fallback`)
 
 ### What gets stored
 - The image file (in `backend/storage/images/<sha256>.jpg`)
@@ -150,6 +150,6 @@ curl -X POST https://truesight-backend-lw79.onrender.com/analyze \
 
 ## Next Steps
 
-- 📖 [Installation Manual](Installation-Manual) — run TrueSight locally
-- 📋 [Sprint 3 — Final Sprint](Sprint-3(Final-Sprint)) — full technical details of the shipped MVP
-- 🏠 [Home](Home)
+- [Installation Manual](Installation-Manual) — run TrueSight locally
+- [Sprint 3 — Final Sprint](Sprint-3(Final-Sprint)) — full technical details of the shipped MVP
+- [Home](Home)

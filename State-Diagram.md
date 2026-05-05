@@ -8,27 +8,27 @@
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Uploaded : User uploads image
+  [*] --> Uploaded : User uploads image
 
-    Uploaded --> Registering : POST /register
-    Registering --> Registered : pHash + CLIP stored
-    Registering --> RegistrationFailed : Invalid file or error
+  Uploaded --> Registering : POST /register
+  Registering --> Registered : pHash + CLIP stored
+  Registering --> RegistrationFailed : Invalid file or error
 
-    Uploaded --> Analyzing : POST /analyze
-    Registered --> Analyzing : POST /analyze (known image)
+  Uploaded --> Analyzing : POST /analyze
+  Registered --> Analyzing : POST /analyze (known image)
 
-    Analyzing --> Authentic : Trust score > 85
-    Analyzing --> Suspicious : Trust score 70-85
-    Analyzing --> Manipulated : Trust score < 70
-    Analyzing --> Unregistered : No match found
-    Analyzing --> AnalysisFailed : Error or timeout
+  Analyzing --> Authentic : Trust score > 85
+  Analyzing --> Suspicious : Trust score 70-85
+  Analyzing --> Manipulated : Trust score < 70
+  Analyzing --> Unregistered : No match found
+  Analyzing --> AnalysisFailed : Error or timeout
 
-    Authentic --> [*]
-    Suspicious --> [*]
-    Manipulated --> [*]
-    Unregistered --> [*]
-    RegistrationFailed --> [*]
-    AnalysisFailed --> [*]
+  Authentic --> [*]
+  Suspicious --> [*]
+  Manipulated --> [*]
+  Unregistered --> [*]
+  RegistrationFailed --> [*]
+  AnalysisFailed --> [*]
 ```
 
 ---
@@ -54,10 +54,10 @@ stateDiagram-v2
 
 | Range | Verdict | Meaning |
 |-------|---------|---------|
-| > 85 | ✅ Authentic | Very high match probability |
-| 70 – 85 | ⚠️ Suspicious | Possible manipulation or heavy compression |
-| < 70 | ❌ Manipulated | Strong evidence of alteration or AI generation |
-| No match | 🔍 Unregistered | Source image not in the provenance database |
+| > 85 | Completed Authentic | Very high match probability |
+| 70 – 85 | Warning: Suspicious | Possible manipulation or heavy compression |
+| < 70 | Blocked Manipulated | Strong evidence of alteration or AI generation |
+| No match | Unregistered | Source image not in the provenance database |
 
 ---
 

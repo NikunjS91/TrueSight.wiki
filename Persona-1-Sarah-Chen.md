@@ -1,6 +1,6 @@
 # Persona 1: Sarah Chen - Digital Content Moderator
 
-<img src="https://via.placeholder.com/150" alt="Sarah Chen" width="150" style="border-radius: 50%;" />
+![Sarah Chen](assets/personas/sarah-chen.svg)
 
 ## Role
 Works at a major social media platform, responsible for reviewing user-generated content.

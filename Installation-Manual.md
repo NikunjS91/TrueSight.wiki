@@ -1,4 +1,4 @@
-# 📖 Installation Manual
+# Installation Manual
 
 This guide walks through setting up TrueSight locally for development. For production deployment, see the [Deployment Manual](docs/manuals/TrueSight-Deployment-Manual.docx).
 
@@ -133,6 +133,6 @@ All tests should pass. The `test_render_fallback.py` suite verifies the lightwei
 
 ## Next Steps
 
-- 👥 [User Guide](User-Guide) — how to register and analyze images
-- 🚀 [Deployment Manual](docs/manuals/TrueSight-Deployment-Manual.docx) — Vercel + Render setup
-- 🏠 [Home](Home)
+- [User Guide](User-Guide) — how to register and analyze images
+- [Deployment Manual](docs/manuals/TrueSight-Deployment-Manual.docx) — Vercel + Render setup
+- [Home](Home)

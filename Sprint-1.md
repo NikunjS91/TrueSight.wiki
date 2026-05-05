@@ -1,6 +1,6 @@
 # Sprint 1 - Core MVP Development
 
-**Status:** ✅ Completed
+**Status:** Completed
 **Duration:** March 4 – March 11, 2026 (8 days)
 **Total Story Points:** 21
 **Sprint Goal:** Build core image registration and analysis pipeline with pHash, CLIP embeddings, SQLite storage, and automated API tests.
@@ -23,12 +23,12 @@
 
 | Story ID | Story Title | Description | Points | Assignee | Status |
 |----------|-------------|-------------|--------|----------|--------|
-| [SCRUM-5](https://nikunjshetye.atlassian.net/browse/SCRUM-5) | Image Registration | As a user, I want to register an image via POST /register so the system stores its pHash and CLIP embedding in SQLite for future comparisons. | 3 | Nikunj | ✅ Completed |
-| [SCRUM-6](https://nikunjshetye.atlassian.net/browse/SCRUM-6) | Image Analysis | As a user, I want to submit an image via POST /analyze so the system returns a verdict with a confidence score. | 5 | Nikunj + Deepesh | ✅ Completed |
-| [SCRUM-7](https://nikunjshetye.atlassian.net/browse/SCRUM-7) | SQLite Storage + History | As a user, I want all registrations and analysis results persisted in SQLite and retrievable via GET /history. | 2 | Ayush | ✅ Completed |
-| [SCRUM-8](https://nikunjshetye.atlassian.net/browse/SCRUM-8) | Hamming Distance | As a developer, I want pHash Hamming distance computed between images so near-duplicate manipulated images are detected. | 3 | Deepesh | ✅ Completed |
-| [SCRUM-9](https://nikunjshetye.atlassian.net/browse/SCRUM-9) | Image Classification | As a user, I want CLIP embeddings used to classify images and return one of four verdict tier labels. | 3 | Deepesh | ✅ Completed |
-| [SCRUM-10](https://nikunjshetye.atlassian.net/browse/SCRUM-10) | Backend API Testing | As a team, we want a pytest suite with ≥80% backend code coverage so all endpoints are validated before sprint close. | 5 | Manas | ✅ Completed |
+| [SCRUM-5](https://nikunjshetye.atlassian.net/browse/SCRUM-5) | Image Registration | As a user, I want to register an image via POST /register so the system stores its pHash and CLIP embedding in SQLite for future comparisons. | 3 | Nikunj | Completed |
+| [SCRUM-6](https://nikunjshetye.atlassian.net/browse/SCRUM-6) | Image Analysis | As a user, I want to submit an image via POST /analyze so the system returns a verdict with a confidence score. | 5 | Nikunj + Deepesh | Completed |
+| [SCRUM-7](https://nikunjshetye.atlassian.net/browse/SCRUM-7) | SQLite Storage + History | As a user, I want all registrations and analysis results persisted in SQLite and retrievable via GET /history. | 2 | Ayush | Completed |
+| [SCRUM-8](https://nikunjshetye.atlassian.net/browse/SCRUM-8) | Hamming Distance | As a developer, I want pHash Hamming distance computed between images so near-duplicate manipulated images are detected. | 3 | Deepesh | Completed |
+| [SCRUM-9](https://nikunjshetye.atlassian.net/browse/SCRUM-9) | Image Classification | As a user, I want CLIP embeddings used to classify images and return one of four verdict tier labels. | 3 | Deepesh | Completed |
+| [SCRUM-10](https://nikunjshetye.atlassian.net/browse/SCRUM-10) | Backend API Testing | As a team, we want a pytest suite with ≥80% backend code coverage so all endpoints are validated before sprint close. | 5 | Manas | Completed |
 
 **Points Committed:** 21 | **Points Completed:** 21 | **Completion Rate:** 100%
 
@@ -51,24 +51,24 @@
 
 | Test Case ID | User Story | Test Description | Expected Result | Actual Result | Status |
 |--------------|------------|------------------|-----------------|---------------|--------|
-| TC-01 | SCRUM-6 | POST /analyze with a verified real photograph | Verdict: Likely Real, trust score ≥ 0.75 | Verdict: Likely Real, score 0.82 | ✅ Pass |
-| TC-02 | SCRUM-6 | POST /analyze with a known AI-generated image | Verdict: Likely AI / Manipulated, score ≤ 0.35 | Verdict: Likely AI / Manipulated, score 0.21 | ✅ Pass |
-| TC-03 | SCRUM-6 | POST /analyze with an ambiguous image | Verdict: Uncertain, score 0.35–0.75 | Verdict: Uncertain, score 0.54 | ✅ Pass |
-| TC-04 | SCRUM-6 | POST /analyze with image from unregistered source | Verdict: Not Registered | Verdict: Not Registered | ✅ Pass |
-| TC-05 | SCRUM-5 | POST /register with a valid image | HTTP 200; record stored with pHash + CLIP embedding | HTTP 200; record created successfully | ✅ Pass |
-| TC-06 | SCRUM-5 | POST /register same image twice | Second call returns provenance-verified flag, no duplicate DB row | HTTP 409 returned | ✅ Pass |
-| TC-07 | SCRUM-7 | GET /history after 3 analyses | HTTP 200; JSON array with 3 records and timestamps | HTTP 200; correct records returned | ✅ Pass |
-| TC-08 | SCRUM-8 | Compute pHash of two identical images | Hamming distance = 0 | Hamming distance = 0 | ✅ Pass |
-| TC-09 | SCRUM-9 | Generate CLIP embedding for a valid image | 512-dimensional float vector returned | 512-dim vector returned | ✅ Pass |
-| TC-10 | SCRUM-10 | POST /analyze with no file attached | HTTP 422 Unprocessable Entity | HTTP 422 returned | ✅ Pass |
-| TC-11 | SCRUM-10 | POST /register with a non-image file (.txt) | HTTP 400 or 422 with descriptive error | HTTP 422 returned | ✅ Pass |
-| TC-12 | SCRUM-10 | Run full pytest suite | Coverage ≥ 80%; all tests pass | Coverage: 84%; all tests pass | ✅ Pass |
+| TC-01 | SCRUM-6 | POST /analyze with a verified real photograph | Verdict: Likely Real, trust score ≥ 0.75 | Verdict: Likely Real, score 0.82 | Pass |
+| TC-02 | SCRUM-6 | POST /analyze with a known AI-generated image | Verdict: Likely AI / Manipulated, score ≤ 0.35 | Verdict: Likely AI / Manipulated, score 0.21 | Pass |
+| TC-03 | SCRUM-6 | POST /analyze with an ambiguous image | Verdict: Uncertain, score 0.35–0.75 | Verdict: Uncertain, score 0.54 | Pass |
+| TC-04 | SCRUM-6 | POST /analyze with image from unregistered source | Verdict: Not Registered | Verdict: Not Registered | Pass |
+| TC-05 | SCRUM-5 | POST /register with a valid image | HTTP 200; record stored with pHash + CLIP embedding | HTTP 200; record created successfully | Pass |
+| TC-06 | SCRUM-5 | POST /register same image twice | Second call returns provenance-verified flag, no duplicate DB row | HTTP 409 returned | Pass |
+| TC-07 | SCRUM-7 | GET /history after 3 analyses | HTTP 200; JSON array with 3 records and timestamps | HTTP 200; correct records returned | Pass |
+| TC-08 | SCRUM-8 | Compute pHash of two identical images | Hamming distance = 0 | Hamming distance = 0 | Pass |
+| TC-09 | SCRUM-9 | Generate CLIP embedding for a valid image | 512-dimensional float vector returned | 512-dim vector returned | Pass |
+| TC-10 | SCRUM-10 | POST /analyze with no file attached | HTTP 422 Unprocessable Entity | HTTP 422 returned | Pass |
+| TC-11 | SCRUM-10 | POST /register with a non-image file (.txt) | HTTP 400 or 422 with descriptive error | HTTP 422 returned | Pass |
+| TC-12 | SCRUM-10 | Run full pytest suite | Coverage ≥ 80%; all tests pass | Coverage: 84%; all tests pass | Pass |
 
 ---
 
 ## Sprint Timeline & Daily Progress
 
-| Day | Date | Activities | Completed Tasks | Team Members |
+| Day | Date | Activities | Tasks | Team Members |
 |-----|------|------------|----------------|--------------|
 | 1 | Mar 4 | Sprint kickoff, task assignment, repo setup | Docker scaffolding, FastAPI skeleton | All |
 | 2 | Mar 5 | FastAPI project structure, SQLite schema design | FastAPI skeleton up, schema finalized | Nikunj, Ayush |
@@ -184,11 +184,11 @@
 
 ## Quick Links
 
-- 📋 [Jira Board](https://nikunjshetye.atlassian.net/jira/software/projects/SCRUM/boards/1)
-- ⬅️ [Sprint 0 Retrospective](Sprint-0)
-- 🏠 [Home](Home)
-- 📊 [Sprint Burndown Charts](Sprint-Burndown-Charts)
-- 🐛 [GitHub Issues](https://github.com/NikunjS91/TrueSight/issues)
+- [Jira Board](https://nikunjshetye.atlassian.net/jira/software/projects/SCRUM/boards/1)
+- ⬅ [Sprint 0 Retrospective](Sprint-0)
+- [Home](Home)
+- [Sprint Burndown Charts](Sprint-Burndown-Charts)
+- [GitHub Issues](https://github.com/NikunjS91/TrueSight/issues)
 
 ---
 

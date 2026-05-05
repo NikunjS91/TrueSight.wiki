@@ -1,6 +1,6 @@
 # Sprint 2 — CLIP Integration & Hybrid Scoring
 
-**Status:** ✅ Completed
+**Status:** Completed
 **Total Story Points:** 26 story points
 **Sprint Goal:** Enhance TrueSight beyond the basic pHash MVP by adding CLIP-based semantic similarity, hybrid scoring, improved classification, and API enhancements.
 

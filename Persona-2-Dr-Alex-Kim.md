@@ -1,6 +1,6 @@
 # Persona 2: Dr. Alex Kim - Cybersecurity Researcher
 
-<img src="https://via.placeholder.com/150" alt="Dr. Alex Kim" width="150" style="border-radius: 50%;" />
+![Dr. Alex Kim](assets/personas/alex-kim.svg)
 
 ## Role
 Academic and industry researcher focused on deepfakes, image forensics, and digital authenticity.

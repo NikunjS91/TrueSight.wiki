@@ -1,4 +1,4 @@
-# 🤝 Team Working Agreement
+# Team Working Agreement
 
 This agreement defines how the TrueSight team collaborated during the CS 691 Capstone Project (Spring 2026). It documents communication norms, meeting cadence, roles, decision-making, and Definition of Done.
 
@@ -168,14 +168,14 @@ By contributing to this repository, all team members acknowledge and commit to t
 
 | Member | Acknowledged |
 |--------|--------------|
-| Parth Desai | ✅ |
-| Deepesh Katudia | ✅ |
-| Ayush Gehlot | ✅ |
-| Manas Mahendra Manker | ✅ |
-| Nikunj Shetye | ✅ |
+| Parth Desai | Completed |
+| Deepesh Katudia | Completed |
+| Ayush Gehlot | Completed |
+| Manas Mahendra Manker | Completed |
+| Nikunj Shetye | Completed |
 
 ---
 
 *Last revised: May 4, 2026 — finalized at end of Sprint 3*
 
-[🏠 Home](Home)
+[Home](Home)

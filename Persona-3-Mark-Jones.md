@@ -1,6 +1,6 @@
 # Persona 3: Mark Jones - News Media Fact-Checker
 
-<img src="https://via.placeholder.com/150" alt="Mark Jones" width="150" style="border-radius: 50%;" />
+![Mark Jones](assets/personas/mark-jones.svg)
 
 ## Role
 Journalist and fact-checker for a reputable news organization, responsible for verifying the authenticity of visual media in news stories.

@@ -1,6 +1,6 @@
 # Sprint 3 — Final Integration, Testing & Deployment-Ready Demo
 
-**Status:** ✅ Completed &nbsp; **Total Story Points:** 24 story points &nbsp; **Sprint Goal:** Finalize TrueSight by integrating the frontend and backend into one complete working application, focusing on testing the core image verification workflow, polishing the UI, improving error handling, and preparing the project for a deployment-ready demo on Vercel and Render.
+**Status:** Completed &nbsp; **Total Story Points:** 24 story points &nbsp; **Sprint Goal:** Finalize TrueSight by integrating the frontend and backend into one complete working application, focusing on testing the core image verification workflow, polishing the UI, improving error handling, and preparing the project for a deployment-ready demo on Vercel and Render.
 
 ---
 
@@ -184,7 +184,7 @@ These visuals are taken directly from the Sprint 3 presentation deck and stored 
 ### What Went Well
 
 - Successfully completed final frontend and backend integration
-- Completed the full image upload, analysis, scoring, and result display workflow
+- the full image upload, analysis, scoring, and result display workflow
 - Improved UI polish and made the result screen clearer for users
 - Added better validation and error handling for upload and API issues
 - Tested backend API endpoints and frontend demo flow

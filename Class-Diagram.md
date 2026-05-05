@@ -8,57 +8,57 @@
 
 ```mermaid
 classDiagram
-    class FastAPIApp {
-        +register_image(file: UploadFile) RegistrationResponse
-        +analyze_image(file: UploadFile) AnalysisResponse
-        +get_analyses(limit: int) List~Analysis~
-        +get_registrations(limit: int) List~Registration~
-        +export_ledger() LedgerExport
-        +health_check() dict
-    }
+  class FastAPIApp {
+  +register_image(file: UploadFile) RegistrationResponse
+  +analyze_image(file: UploadFile) AnalysisResponse
+  +get_analyses(limit: int) List~Analysis~
+  +get_registrations(limit: int) List~Registration~
+  +export_ledger() LedgerExport
+  +health_check() dict
+  }
 
-    class PHashService {
-        -DCT_SIZE: int
-        +compute_phash(image: Image) str
-        +hamming_distance(hash1: str, hash2: str) int
-        +are_similar(hash1: str, hash2: str, threshold: int) bool
-    }
+  class PHashService {
+  -DCT_SIZE: int
+  +compute_phash(image: Image) str
+  +hamming_distance(hash1: str, hash2: str) int
+  +are_similar(hash1: str, hash2: str, threshold: int) bool
+  }
 
-    class CLIPService {
-        -model: CLIP
-        -preprocess: Transform
-        -device: str
-        +load_model() void
-        +compute_embedding(image: Image) ndarray
-        +cosine_similarity(vec1: ndarray, vec2: ndarray) float
-    }
+  class CLIPService {
+  -model: CLIP
+  -preprocess: Transform
+  -device: str
+  +load_model() void
+  +compute_embedding(image: Image) ndarray
+  +cosine_similarity(vec1: ndarray, vec2: ndarray) float
+  }
 
-    class MerkleService {
-        -ledger_path: str
-        +record_event(event_type: str, event_id: int, sha256: str) LedgerEntry
-        +compute_merkle_root(entries: List) str
-        +verify_integrity() bool
-        +export_ledger() List~LedgerEntry~
-    }
+  class MerkleService {
+  -ledger_path: str
+  +record_event(event_type: str, event_id: int, sha256: str) LedgerEntry
+  +compute_merkle_root(entries: List) str
+  +verify_integrity() bool
+  +export_ledger() List~LedgerEntry~
+  }
 
-    class DatabaseService {
-        -db_path: str
-        +store_registration(phash: str, embedding: bytes, sha256: str) int
-        +store_analysis(result: AnalysisResult) int
-        +get_all_registrations() List~Registration~
-        +get_analyses(limit: int) List~Analysis~
-    }
+  class DatabaseService {
+  -db_path: str
+  +store_registration(phash: str, embedding: bytes, sha256: str) int
+  +store_analysis(result: AnalysisResult) int
+  +get_all_registrations() List~Registration~
+  +get_analyses(limit: int) List~Analysis~
+  }
 
-    class TrustScoreCalculator {
-        +calculate(clip_sim: float, phash_sim: float, in_ledger: bool, age_days: int) float
-        +get_verdict(score: float) str
-    }
+  class TrustScoreCalculator {
+  +calculate(clip_sim: float, phash_sim: float, in_ledger: bool, age_days: int) float
+  +get_verdict(score: float) str
+  }
 
-    FastAPIApp --> PHashService : uses
-    FastAPIApp --> CLIPService : uses
-    FastAPIApp --> MerkleService : uses
-    FastAPIApp --> DatabaseService : uses
-    FastAPIApp --> TrustScoreCalculator : uses
+  FastAPIApp --> PHashService : uses
+  FastAPIApp --> CLIPService : uses
+  FastAPIApp --> MerkleService : uses
+  FastAPIApp --> DatabaseService : uses
+  FastAPIApp --> TrustScoreCalculator : uses
 ```
 
 ---

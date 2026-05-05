@@ -1,21 +1,37 @@
-# 🔍 TrueSight Wiki
+# TrueSight Wiki
 
 ![TrueSight Banner](https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/images/truesight-banner.png)
 
 ---
 
-## ✅ Final MVP — Delivered
+## Pending Assets
+
+The following items require external content and are tracked here as the single source of truth for what remains before final submission:
+
+| Item | Location in Wiki | Status |
+| --- | --- | --- |
+| Final MVP demonstration video (3–5 min walkthrough) | Home.md (around line 16) | Pending |
+| Sprint 2 demonstration video URL | Home.md (around line 316) | Pending |
+| Sprint 3 presentation video URL | Home.md (around line 323) | Pending |
+| Sprint 3 demonstration video URL | Home.md (around line 324) | Pending |
+| Deployed result-card screenshot (showing pHash, CLIP, hybrid score, verdict, tags) | Home.md (around line 20) | Pending |
+
+All other wiki content is finalized.
+
+---
+
+## Final MVP — Delivered
 
 **Status:** Sprint 3 complete · 100% completion rate across all four sprints · 75 story points delivered (4 + 21 + 26 + 28 minus the Sprint 0 task-count) · 58 test cases passing
 
 | Resource | Link |
 | --- | --- |
-| 🌐 Live Frontend (Vercel) | <https://frontend-lac-eight-77.vercel.app> |
-| 🔗 Live Backend API (Render) | <https://truesight-backend-lw79.onrender.com/health> |
-| 📚 Interactive API Docs (Swagger) | <https://truesight-backend-lw79.onrender.com/docs> |
-| 📹 Final MVP Demo Video | TODO_FINAL_MVP_DEMO_URL <!-- TODO: Record a 3–5 min walkthrough showing register → analyze (exact match) → analyze (different) → history view --> |
-| 📂 Source Repository | <https://github.com/NikunjS91/TrueSight> |
-| 📋 Final Sprint Wiki | [Sprint 3 — Provenance, Auditability & Final MVP](https://github.com/NikunjS91/TrueSight/wiki/Sprint-3(Final-Sprint)) |
+| Live Frontend (Vercel) | <https://frontend-lac-eight-77.vercel.app> |
+| Live Backend API (Render) | <https://truesight-backend-lw79.onrender.com/health> |
+| Interactive API Docs (Swagger) | <https://truesight-backend-lw79.onrender.com/docs> |
+| Final MVP Demo Video | TODO_FINAL_MVP_DEMO_URL <!-- TODO: Record a 3–5 min walkthrough showing register → analyze (exact match) → analyze (different) → history view --> |
+| Source Repository | <https://github.com/NikunjS91/TrueSight> |
+| Final Sprint Wiki | [Sprint 3 — Provenance, Auditability & Final MVP](https://github.com/NikunjS91/TrueSight/wiki/Sprint-3(Final-Sprint)) |
 
 > **TODO:** Add one screenshot of the deployed analysis-results card here, showing pHash sim, CLIP sim, hybrid score, verdict, and tags side-by-side. Commit the screenshot to `docs/images/screenshots/` in the main repo and reference via `raw.githubusercontent.com/...`.
 
@@ -83,9 +99,9 @@ Verdicts are assigned by threshold rules in this priority order:
 
 TrueSight is designed to serve three primary user groups, each with distinct needs and use cases:
 
-- 👤 [**Persona 1: Sarah Chen** - Digital Content Moderator](Persona-1-Sarah-Chen)
-- 👤 [**Persona 2: Dr. Alex Kim** - Cybersecurity Researcher](Persona-2-Dr-Alex-Kim)
-- 👤 [**Persona 3: Mark Jones** - News Media Fact-Checker](Persona-3-Mark-Jones)
+- [**Persona 1: Sarah Chen** - Digital Content Moderator](Persona-1-Sarah-Chen)
+- [**Persona 2: Dr. Alex Kim** - Cybersecurity Researcher](Persona-2-Dr-Alex-Kim)
+- [**Persona 3: Mark Jones** - News Media Fact-Checker](Persona-3-Mark-Jones)
 
 ---
 
@@ -149,87 +165,87 @@ The research will be validated using the CIFAKE dataset (60,000 real + 60,000 AI
 
 ```mermaid
 graph TB
-    subgraph Frontend["Frontend Layer - React 18 + Vite + Nginx"]
-        UI[User Interface<br/>• Drag-and-drop image upload<br/>• Trust score visualization<br/>• Results dashboard<br/>• Analysis history<br/>• Real-time status]
-    end
-    
-    subgraph Backend["Backend Layer - FastAPI + Uvicorn + Python 3.13"]
-        API[API Endpoints<br/>POST /register<br/>POST /analyze<br/>GET /registrations<br/>GET /analyses<br/>GET /export&#123;type&#125;<br/>GET /health]
-        
-        subgraph Detection["Detection Methods"]
-            CLIP[CLIP Model ViT-B-32<br/>• Load model<br/>• Extract 512D vector<br/>• Cosine similarity<br/>• Threshold: 0.85]
-            PHASH[pHash Generator<br/>• Resize 32x32<br/>• Grayscale<br/>• DCT transform<br/>• 64-bit hash<br/>• Hamming distance<br/>• Threshold: 15 bits]
-            MERKLE[Merkle Ledger SHA-256<br/>• Record events<br/>• Link previous hash<br/>• Calculate root<br/>• Verify integrity<br/>• Immutable history]
-        end
-        
-        DB[(SQLite Database<br/><br/>registrations table:<br/>id, phash, clip_embed, timestamp<br/><br/>analyses table:<br/>id, trust_score, verdict<br/>clip_sim, phash_sim, matched_id<br/><br/>ledger table:<br/>id, event_type, event_id<br/>hash, prev_hash, timestamp)]
-    end
-    
-    subgraph Storage["Persistent Storage"]
-        FILES[backend/storage/<br/>truesight.db<br/>ledger.jsonl<br/>merkle_root.txt]
-    end
-    
-    UI -->|HTTP REST API<br/>Port 8000<br/>JSON| API
-    API --> CLIP
-    API --> PHASH
-    API --> MERKLE
-    CLIP --> DB
-    PHASH --> DB
-    MERKLE --> DB
-    DB --> FILES
+  subgraph Frontend["Frontend Layer - React 18 + Vite + Nginx"]
+  UI[User Interface<br/>• Drag-and-drop image upload<br/>• Trust score visualization<br/>• Results dashboard<br/>• Analysis history<br/>• Real-time status]
+  end
+  
+  subgraph Backend["Backend Layer - FastAPI + Uvicorn + Python 3.13"]
+  API[API Endpoints<br/>POST /register<br/>POST /analyze<br/>GET /registrations<br/>GET /analyses<br/>GET /export&#123;type&#125;<br/>GET /health]
+  
+  subgraph Detection["Detection Methods"]
+  CLIP[CLIP Model ViT-B-32<br/>• Load model<br/>• Extract 512D vector<br/>• Cosine similarity<br/>• Threshold: 0.85]
+  PHASH[pHash Generator<br/>• Resize 32x32<br/>• Grayscale<br/>• DCT transform<br/>• 64-bit hash<br/>• Hamming distance<br/>• Threshold: 15 bits]
+  MERKLE[Merkle Ledger SHA-256<br/>• Record events<br/>• Link previous hash<br/>• Calculate root<br/>• Verify integrity<br/>• Immutable history]
+  end
+  
+  DB[(SQLite Database<br/><br/>registrations table:<br/>id, phash, clip_embed, timestamp<br/><br/>analyses table:<br/>id, trust_score, verdict<br/>clip_sim, phash_sim, matched_id<br/><br/>ledger table:<br/>id, event_type, event_id<br/>hash, prev_hash, timestamp)]
+  end
+  
+  subgraph Storage["Persistent Storage"]
+  FILES[backend/storage/<br/>truesight.db<br/>ledger.jsonl<br/>merkle_root.txt]
+  end
+  
+  UI -->|HTTP REST API<br/>Port 8000<br/>JSON| API
+  API --> CLIP
+  API --> PHASH
+  API --> MERKLE
+  CLIP --> DB
+  PHASH --> DB
+  MERKLE --> DB
+  DB --> FILES
 ```
 
 ### Data Flow: Image Registration
 
 ```mermaid
 flowchart TD
-    A[User uploads image via frontend] --> B[Frontend sends POST /register with image file]
-    B --> C[Backend receives image]
-    C --> D[Generate pHash - 64-bit fingerprint]
-    D --> E[Generate CLIP embedding - 512 dimensions]
-    E --> F[Store in registrations table]
-    F --> G[Record event in Merkle ledger]
-    G --> H[Calculate new Merkle root]
-    H --> I[Return registration ID to frontend]
-    I --> J[Frontend displays success with ID]
+  A[User uploads image via frontend] --> B[Frontend sends POST /register with image file]
+  B --> C[Backend receives image]
+  C --> D[Generate pHash - 64-bit fingerprint]
+  D --> E[Generate CLIP embedding - 512 dimensions]
+  E --> F[Store in registrations table]
+  F --> G[Record event in Merkle ledger]
+  G --> H[Calculate new Merkle root]
+  H --> I[Return registration ID to frontend]
+  I --> J[Frontend displays success with ID]
 ```
 
 ### Data Flow: Image Analysis
 
 ```mermaid
 flowchart TD
-    A[User uploads suspicious image via frontend] --> B[Frontend sends POST /analyze with image file]
-    B --> C[Backend receives image]
-    C --> D[Generate pHash and CLIP embedding for uploaded image]
-    D --> E[Query database for all registered images]
-    E --> F[Compare pHash using Hamming distance]
-    F --> G[Compare CLIP embeddings using cosine similarity]
-    G --> H[Calculate hybrid score<br/>0.55 × pHash + 0.45 × CLIP]
-    H --> I[Determine verdict by threshold rules<br/>pHash≥0.98 AND CLIP≥0.98: exact_match<br/>hybrid≥0.88 OR pHash≥0.90: near_duplicate<br/>CLIP≥0.85: semantically_similar<br/>otherwise: different<br/>no registrations: not_registered]
-    I --> J[Store analysis in database]
-    J --> K[Record event in Merkle ledger]
-    K --> L[Return results to frontend]
-    L --> M[Frontend displays trust score, verdict, and breakdown]
+  A[User uploads suspicious image via frontend] --> B[Frontend sends POST /analyze with image file]
+  B --> C[Backend receives image]
+  C --> D[Generate pHash and CLIP embedding for uploaded image]
+  D --> E[Query database for all registered images]
+  E --> F[Compare pHash using Hamming distance]
+  F --> G[Compare CLIP embeddings using cosine similarity]
+  G --> H[Calculate hybrid score<br/>0.55 × pHash + 0.45 × CLIP]
+  H --> I[Determine verdict by threshold rules<br/>pHash≥0.98 AND CLIP≥0.98: exact_match<br/>hybrid≥0.88 OR pHash≥0.90: near_duplicate<br/>CLIP≥0.85: semantically_similar<br/>otherwise: different<br/>no registrations: not_registered]
+  I --> J[Store analysis in database]
+  J --> K[Record event in Merkle ledger]
+  K --> L[Return results to frontend]
+  L --> M[Frontend displays trust score, verdict, and breakdown]
 ```
 
 ### Deployment Architecture
 
 ```mermaid
 graph TB
-    subgraph Docker["Docker Compose Orchestration - docker-compose.yml"]
-        subgraph Frontend_Container["Frontend Service"]
-            FE[build: ./frontend<br/>ports: 5173:80<br/>nginx serves static files]
-        end
-        
-        subgraph Backend_Container["Backend Service"]
-            BE[build: ./backend<br/>ports: 8000:8000<br/>uvicorn runs FastAPI<br/>volumes: ./backend/storage:/storage]
-        end
-        
-        Network[truesight-network]
-    end
-    
-    Frontend_Container -.->|network| Network
-    Backend_Container -.->|network| Network
+  subgraph Docker["Docker Compose Orchestration - docker-compose.yml"]
+  subgraph Frontend_Container["Frontend Service"]
+  FE[build: ./frontend<br/>ports: 5173:80<br/>nginx serves static files]
+  end
+  
+  subgraph Backend_Container["Backend Service"]
+  BE[build: ./backend<br/>ports: 8000:8000<br/>uvicorn runs FastAPI<br/>volumes: ./backend/storage:/storage]
+  end
+  
+  Network[truesight-network]
+  end
+  
+  Frontend_Container -.->|network| Network
+  Backend_Container -.->|network| Network
 ```
 
 ---
@@ -243,10 +259,10 @@ unlike the older `private-user-images.githubusercontent.com/...?jwt=...` form.
 
 To add or replace a photo in the future, follow the same pattern:
   1. Drag the image into a GitHub issue/comment text box. GitHub uploads it
-     and inserts a `https://github.com/user-attachments/assets/<uuid>` URL.
+  and inserts a `https://github.com/user-attachments/assets/<uuid>` URL.
   2. Copy that URL into the table cell below as the `<img src="...">`.
   3. Do NOT use `private-user-images.githubusercontent.com/...` URLs — they
-     contain short-lived JWT tokens that expire and break the image.
+  contain short-lived JWT tokens that expire and break the image.
 
 Alternative: commit photos to `docs/images/team/` in the main repo and
 reference via `https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/images/team/<filename>`
@@ -273,10 +289,10 @@ reference via `https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/i
 
 ## Quick Links
 
-- 📂 [GitHub Repository](https://github.com/NikunjS91/TrueSight)
-- 📊 [Project Board](https://github.com/NikunjS91/TrueSight/projects)
-- 📝 [Issues](https://github.com/NikunjS91/TrueSight/issues)
-- 🔧 [Pull Requests](https://github.com/NikunjS91/TrueSight/pulls)
+- [GitHub Repository](https://github.com/NikunjS91/TrueSight)
+- [Project Board](https://github.com/NikunjS91/TrueSight/projects)
+- [Issues](https://github.com/NikunjS91/TrueSight/issues)
+- [Pull Requests](https://github.com/NikunjS91/TrueSight/pulls)
 
 ---
 
@@ -284,46 +300,46 @@ reference via `https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/i
 
 | Document | Link |
 | --- | --- |
-| 📖 Installation Manual | [Installation-Manual](Installation-Manual) |
-| 👥 User Guide | [User-Guide](User-Guide) |
-| 🔌 API Documentation (Live) | <https://truesight-backend-lw79.onrender.com/docs> |
-| 🚀 Deployment Manual | [TrueSight-Deployment-Manual.docx](docs/manuals/TrueSight-Deployment-Manual.docx) |
-| 📄 Technical Paper | [TrueSight-Technical-Paper.pdf](docs/papers/TrueSight-Technical-Paper.pdf) |
-| 🤝 Team Working Agreement | [Team-Working-Agreement](Team-Working-Agreement) |
+| Installation Manual | [Installation-Manual](Installation-Manual) |
+| User Guide | [User-Guide](User-Guide) |
+|  API Documentation (Live) | <https://truesight-backend-lw79.onrender.com/docs> |
+| Deployment Manual | [TrueSight-Deployment-Manual.docx](docs/manuals/TrueSight-Deployment-Manual.docx) |
+| Technical Paper | [TrueSight-Technical-Paper.pdf](docs/papers/TrueSight-Technical-Paper.pdf) |
+| Team Working Agreement | [Team-Working-Agreement](Team-Working-Agreement) |
 
 ---
 
 ## Presentations
 
 ### Sprint 0 Presentation
-- 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHBhpsfwsU/HtSv_fP32VCUrcH3HU244A/edit?utm_content=DAHBhpsfwsU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
-- 📹 [Watch Sprint 0 Presentation Video on YouTube](https://youtu.be/ZSFKHRr8qwY)
-- 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-0)
+- [View Presentation Slides on Canva](https://www.canva.com/design/DAHBhpsfwsU/HtSv_fP32VCUrcH3HU244A/edit?utm_content=DAHBhpsfwsU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+- [Watch Sprint 0 Presentation Video on YouTube](https://youtu.be/ZSFKHRr8qwY)
+- [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-0)
 
 ### Sprint 1 Presentation
-- 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHDYUmR4Eg/NU70HWq22L1khh17l4OY3A/edit)
-- 📹 [Watch Sprint 1 Presentation Video on YouTube](https://youtu.be/WmrIO9wuIxM)
-- 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-1)
+- [View Presentation Slides on Canva](https://www.canva.com/design/DAHDYUmR4Eg/NU70HWq22L1khh17l4OY3A/edit)
+- [Watch Sprint 1 Presentation Video on YouTube](https://youtu.be/WmrIO9wuIxM)
+- [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-1)
 - [Watch Sprint 1 Demonstration on YouTube](https://youtu.be/hm0O3eyO1kk)
 
 ### Sprint 2 Presentation
-> ✅ Completed — March 25 – April 7, 2026
+> Completed — March 25 – April 7, 2026
 
-- 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHGASS2kEU/hxQzesJdpH6C6AZ0NoZYcQ/edit)
-- 📹 [Watch Sprint 2 Presentation Video](assets/sprint2/videos/sprint-2-presentation.mp4)
-- 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-2)
+- [View Presentation Slides on Canva](https://www.canva.com/design/DAHGASS2kEU/hxQzesJdpH6C6AZ0NoZYcQ/edit)
+- [Watch Sprint 2 Presentation Video](assets/sprint2/videos/sprint-2-presentation.mp4)
+- [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-2)
 <!-- TODO: Replace with the actual Sprint 2 demonstration video URL. The current link is a dupe of Sprint 1. -->
 - [Watch Sprint 2 Demonstration on YouTube](TODO_SPRINT2_DEMO_VIDEO_URL)
 
 ### Sprint 3 Presentation (Final Sprint)
-> ✅ Completed — Final MVP Delivered
+> Completed — Final MVP Delivered
 
-- 📋 [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-3(Final-Sprint))
-- 🎤 [View Presentation Slides on Canva](https://www.canva.com/design/DAHIwOTQtG8/dS74w2KpZEUh-_Ygp-aKMg/edit)
-- 📹 [Watch Sprint 3 Presentation Video on YouTube](TODO_SPRINT3_PRESENTATION_VIDEO_URL) <!-- TODO: Add Sprint 3 presentation video URL -->
+- [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-3(Final-Sprint))
+- [View Presentation Slides on Canva](https://www.canva.com/design/DAHIwOTQtG8/dS74w2KpZEUh-_Ygp-aKMg/edit)
+- [Watch Sprint 3 Presentation Video on YouTube](TODO_SPRINT3_PRESENTATION_VIDEO_URL) <!-- TODO: Add Sprint 3 presentation video URL -->
 - [Watch Sprint 3 Demonstration on YouTube](TODO_SPRINT3_DEMO_VIDEO_URL) <!-- TODO: Add Sprint 3 demo video URL -->
-- 🌐 [Live Frontend](https://frontend-lac-eight-77.vercel.app)
-- 🔗 [Live Backend API](https://truesight-backend-lw79.onrender.com/health)
+- [Live Frontend](https://frontend-lac-eight-77.vercel.app)
+- [Live Backend API](https://truesight-backend-lw79.onrender.com/health)
 ---
 
 **Repository:** https://github.com/NikunjS91/TrueSight  
@@ -338,21 +354,21 @@ reference via `https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/i
 **Live Demo:** [Frontend on Vercel](https://frontend-lac-eight-77.vercel.app) | [Backend Health Check](https://truesight-backend-lw79.onrender.com/health)  
 
 **Contact:**  
-📧 Project Lead: parth.pb28@gmail.com (Parth Desai)  
-📧 Professor: kshitij.sharma@pace.edu (Professor Kshitij Sharma)
+ Project Lead: parth.pb28@gmail.com (Parth Desai)  
+ Professor: kshitij.sharma@pace.edu (Professor Kshitij Sharma)
 
 **Academic Information:**  
-🎓 **Course:** CS691 - Capstone Project  
-🏫 **Institution:** Pace University, Seidenberg School of Computer Science  
-📅 **Semester:** Spring 2026  
-📆 **Expected Completion:** May 2026  
+**Course:** CS691 - Capstone Project  
+**Institution:** Pace University, Seidenberg School of Computer Science  
+**Semester:** Spring 2026  
+**Expected Completion:** May 2026  
 
 **License & Usage:**  
 This project is developed for educational purposes as part of the CS691 Capstone course at Pace University. All code and documentation are subject to academic integrity policies.
 
 ---
 
-*🔍 TrueSight - AI-Powered Image Authenticity Verification*  
+*TrueSight - AI-Powered Image Authenticity Verification*  
 *Combating deepfakes and misinformation through multi-layered detection*  
 
 *Last Updated: May 4, 2026 | Sprint 3 - Final MVP Delivered*  

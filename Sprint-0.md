@@ -1,6 +1,6 @@
 # Sprint 0 - Project Setup & Planning
 
-**Status:** ✅ Completed  
+**Status:** Completed  
 **Duration:** February 4 - February 18, 2026 (15 days)  
 **Completion Date:** February 15, 2026 (3 days early)  
 **Sprint Goal:** Establish project foundation, define scope, and set up infrastructure
@@ -16,34 +16,34 @@
 - [x] Select and document technology stack
 - [x] Set up GitHub repository and Wiki
 - [x] Define research question and evaluation metrics
-- [ ] Create team working agreement *(In Progress)*
+- [x] Create team working agreement — Completed. See [Team-Working-Agreement](Team-Working-Agreement).
 - [ ] Initial architecture design *(Next Sprint)*
 
 ---
 
 ## Sprint Timeline & Daily Progress
 
-| Date | Day | Activities | Completed Tasks | Team Members |
+| Date | Day | Activities | Tasks | Team Members |
 |------|-----|------------|----------------|--------------|
 | **Feb 4** | Day 1 | Sprint kickoff, initial team meeting | Sprint planning, role discussion | All |
 | **Feb 5** | Day 2 | Research on AI detection methods | Literature review started | Deepesh, Ayush |
 | **Feb 6** | Day 3 | Technology stack evaluation | Evaluated 3 backend frameworks | Nikunj, Ayush |
 | **Feb 7** | Day 4 | Architecture planning, professor meeting prep | Draft proposal created | Parth, Deepesh |
-| **Feb 8** | Day 5 | Professor meeting for approval | ✅ Professor approval obtained | All |
+| **Feb 8** | Day 5 | Professor meeting for approval | Professor approval obtained | All |
 | **Feb 9** | Day 6 | Scope refinement based on feedback | MVP scope finalized | All |
-| **Feb 10** | Day 7 | Technology research & role refinement | ✅ Tech stack finalized, roles assigned | All |
+| **Feb 10** | Day 7 | Technology research & role refinement | Tech stack finalized, roles assigned | All |
 | **Feb 11** | Day 8 | Repository setup begins | GitHub repo created | Nikunj, Manas |
-| **Feb 12** | Day 9 | Infrastructure & environment setup | ✅ Docker configs, CI/CD pipeline | Nikunj |
+| **Feb 12** | Day 9 | Infrastructure & environment setup | Docker configs, CI/CD pipeline | Nikunj |
 | **Feb 13** | Day 10 | Documentation work begins | Started Wiki structure | Parth, Nikunj |
 | **Feb 14** | Day 11 | Continued documentation | Research question documented | All |
-| **Feb 15** | Day 12 | Final documentation push | ✅ Wiki completed, Sprint 0 done | All |
+| **Feb 15** | Day 12 | Final documentation push | Wiki completed, Sprint 0 done | All |
 | **Feb 16-18** | Days 13-15 | Sprint buffer (completed early) | Team preparation for Sprint 1 | - |
 
 **Key Milestones:**
-- 🎯 **Day 5:** Professor approval secured (critical blocker removed)
-- 🎯 **Day 7:** Complete technology stack and team roles finalized
-- 🎯 **Day 9:** Infrastructure fully operational
-- 🎯 **Day 12:** All Sprint 0 objectives achieved (3 days ahead)
+- **Day 5:** Professor approval secured (critical blocker removed)
+- **Day 7:** Complete technology stack and team roles finalized
+- **Day 9:** Infrastructure fully operational
+- **Day 12:** All Sprint 0 objectives achieved (3 days ahead)
 
 ---
 
@@ -82,11 +82,11 @@
 ### 3. Scope Refinement (Based on Professor Feedback)
 
 **Professor Kshitij's Guidance:**
-- ✅ Approved topic as "timely and academically relevant"
-- ⚠️ Narrow scope to core MVP features
-- ⚠️ Focus on functional over feature-rich
-- ⚠️ Define clear evaluation metrics
-- ⚠️ Emphasize building and validation
+- Approved topic as "timely and academically relevant"
+- Narrow scope to core MVP features
+- Focus on functional over feature-rich
+- Define clear evaluation metrics
+- Emphasize building and validation
 
 **Scope Decisions:**
 - **Included in MVP:** Image registration, analysis with trust score, Merkle ledger, results dashboard
@@ -134,18 +134,18 @@
 ## Completed Artifacts
 
 ### Documentation
-- ✅ GitHub repository created and configured
-- ✅ Comprehensive Wiki home page
-- ✅ Project description with technical details
-- ✅ Research question formally defined
-- ✅ Team roster with contact information
-- ✅ Technology stack documented
+- GitHub repository created and configured
+- Comprehensive Wiki home page
+- Project description with technical details
+- Research question formally defined
+- Team roster with contact information
+- Technology stack documented
 
 ### Infrastructure
-- ✅ Repository: https://github.com/NikunjS91/TrueSight
-- ✅ Wiki initialized with navigation
-- ✅ Issue tracking enabled
-- ✅ Project board structure planned
+- Repository: https://github.com/NikunjS91/TrueSight
+- Wiki initialized with navigation
+- Issue tracking enabled
+- Project board structure planned
 
 ---
 
@@ -154,50 +154,50 @@
 ### Challenges Encountered
 
 1. **Scope Definition & Feature Prioritization**
-   - **Challenge:** Initial project scope included 10+ ambitious features (browser extension, video analysis, blockchain integration, mobile app)
-   - **Impact:** Risk of spreading team too thin and not delivering working MVP
-   - **Resolution:** Professor Kshitij's feedback led to focusing on 4 core features: image registration, analysis with trust score, Merkle ledger, results dashboard
-   - **Outcome:** Clear MVP definition with deferred features documented for future work
+  - **Challenge:** Initial project scope included 10+ ambitious features (browser extension, video analysis, blockchain integration, mobile app)
+  - **Impact:** Risk of spreading team too thin and not delivering working MVP
+  - **Resolution:** Professor Kshitij's feedback led to focusing on 4 core features: image registration, analysis with trust score, Merkle ledger, results dashboard
+  - **Outcome:** Clear MVP definition with deferred features documented for future work
 
 2. **Research vs Implementation Balance**
-   - **Challenge:** Unclear how much academic rigor (literature review, formal evaluation) versus practical coding was expected
-   - **Impact:** Uncertainty about time allocation and deliverable priorities
-   - **Resolution:** Professor clarified focus: functional prototype with measurable evaluation metrics
-   - **Outcome:** 60/40 split - 60% implementation, 40% research/evaluation/documentation
+  - **Challenge:** Unclear how much academic rigor (literature review, formal evaluation) versus practical coding was expected
+  - **Impact:** Uncertainty about time allocation and deliverable priorities
+  - **Resolution:** Professor clarified focus: functional prototype with measurable evaluation metrics
+  - **Outcome:** 60/40 split - 60% implementation, 40% research/evaluation/documentation
 
 3. **Technology Selection Complexity**
-   - **Challenge:** Multiple viable options for each stack layer (TensorFlow vs PyTorch, Flask vs FastAPI, Vue vs React)
-   - **Impact:** Analysis paralysis, delayed decision-making
-   - **Resolution:** Team vote with weighted criteria: learning value (35%), performance (30%), team familiarity (20%), community support (15%)
-   - **Outcome:** Finalized stack with clear rationale documented
+  - **Challenge:** Multiple viable options for each stack layer (TensorFlow vs PyTorch, Flask vs FastAPI, Vue vs React)
+  - **Impact:** Analysis paralysis, delayed decision-making
+  - **Resolution:** Team vote with weighted criteria: learning value (35%), performance (30%), team familiarity (20%), community support (15%)
+  - **Outcome:** Finalized stack with clear rationale documented
 
 4. **Coordination Across Time Zones**
-   - **Challenge:** Team members in different time zones (EST, PST, CST) made synchronous meetings difficult
-   - **Impact:** Initial meetings had only 3/5 members present
-   - **Resolution:** Established fixed meeting time (Tuesdays 6 PM EST) and async communication via Slack
-   - **Outcome:** 100% attendance achieved after Day 7
+  - **Challenge:** Team members in different time zones (EST, PST, CST) made synchronous meetings difficult
+  - **Impact:** Initial meetings had only 3/5 members present
+  - **Resolution:** Established fixed meeting time (Tuesdays 6 PM EST) and async communication via Slack
+  - **Outcome:** 100% attendance achieved after Day 7
 
 ### Key Learnings
 
 1. **Scope Control Early is Critical**
-   - Professor feedback emphasized: "4 features done excellently beats 10 features done poorly"
-   - MVP mindset: defer advanced features, focus on core functionality first
-   - Learned to say "no" to feature creep and maintain disciplined scope
+  - Professor feedback emphasized: "4 features done excellently beats 10 features done poorly"
+  - MVP mindset: defer advanced features, focus on core functionality first
+  - Learned to say "no" to feature creep and maintain disciplined scope
 
 2. **Measurable Success Criteria Are Essential**
-   - Vague goals like "detect AI images better" are unacademic and unverifiable
-   - Concrete metrics required: Accuracy ≥85%, Precision ≥80%, Recall ≥80%, F1-score comparison
-   - Evaluation plan must be defined before coding begins
+  - Vague goals like "detect AI images better" are unacademic and unverifiable
+  - Concrete metrics required: Accuracy ≥85%, Precision ≥80%, Recall ≥80%, F1-score comparison
+  - Evaluation plan must be defined before coding begins
 
 3. **Collaborative Infrastructure Pays Dividends**
-   - Setting up GitHub, Wiki, Project Board early (Day 9-12) streamlined Sprint 1 planning
-   - Documentation as you go > Last-minute documentation rush
-   - Proper tooling investment upfront saves 3x time later
+  - Setting up GitHub, Wiki, Project Board early (Day 9-12) streamlined Sprint 1 planning
+  - Documentation as you go > Last-minute documentation rush
+  - Proper tooling investment upfront saves 3x time later
 
 4. **Professor Engagement Should Be Continuous**
-   - Waiting until Day 7 for first meeting was suboptimal
-   - Weekly 15-minute check-ins prevent major course corrections later
-   - Professor is a resource, not just a grader - leverage their expertise early
+  - Waiting until Day 7 for first meeting was suboptimal
+  - Weekly 15-minute check-ins prevent major course corrections later
+  - Professor is a resource, not just a grader - leverage their expertise early
 
 ---
 
@@ -235,11 +235,11 @@
 - **Actual Completion:** Feb 15, 2026 (3 days early)
 
 **Chart Features:**
-- 🔵 **Blue Line:** Ideal burndown trajectory (linear from 4 to 0)
-- 🟠 **Orange Line:** Actual task completion progress
-- ⭐ **Green Star:** Sprint completion marker (Feb 15)
-- 📊 **Gray Shading:** Weekend periods (Saturdays & Sundays)
-- ✅ **Status Box:** Real-time completion information
+- **Blue Line:** Ideal burndown trajectory (linear from 4 to 0)
+- **Orange Line:** Actual task completion progress
+- **Green Star:** Sprint completion marker (Feb 15)
+- **Gray Shading:** Weekend periods (Saturdays & Sundays)
+- **Status Box:** Real-time completion information
 
 **Analysis:**
 The team maintained steady progress throughout Sprint 0, completing all planned tasks ahead of schedule. The burndown shows consistent work with a brief plateau during the planning phase (Feb 6-9), followed by accelerated completion of infrastructure and documentation tasks. Weekend periods are highlighted in gray, showing that most progress occurred during weekdays as expected for an academic project.
@@ -266,32 +266,32 @@ The team maintained steady progress throughout Sprint 0, completing all planned 
 ### Planned Tasks & Assignments
 
 **Backend Development (Ayush, Nikunj):**
-1. ✅ Implement FastAPI backend scaffolding with health check endpoint
-2. ✅ Set up SQLite database with initial schema (images, analyses, merkle_nodes)
-3. ✅ Create Docker configuration for backend service
-4. ✅ Implement pHash generation for uploaded images
-5. ✅ Add basic image upload endpoint with file validation
+1. Completed Implement FastAPI backend scaffolding with health check endpoint
+2. Completed Set up SQLite database with initial schema (images, analyses, merkle_nodes)
+3. Completed Create Docker configuration for backend service
+4. Completed Implement pHash generation for uploaded images
+5. Completed Add basic image upload endpoint with file validation
 
 **AI/ML Integration (Deepesh):**
-1. ✅ Integrate OpenCLIP model (ViT-B/32 variant)
-2. ✅ Implement embedding generation for test images
-3. ✅ Create utility functions for model loading and caching
-4. ✅ Test embedding generation with CIFAKE sample images
-5. ✅ Document model performance and memory usage
+1. Completed Integrate OpenCLIP model (ViT-B/32 variant)
+2. Completed Implement embedding generation for test images
+3. Completed Create utility functions for model loading and caching
+4. Completed Test embedding generation with CIFAKE sample images
+5. Completed Document model performance and memory usage
 
 **Frontend Development (Parth, Manas):**
-1. ✅ Set up React app with Vite build system
-2. ✅ Create routing structure (Home, Upload, Results, About)
-3. ✅ Implement basic upload interface with drag-and-drop
-4. ✅ Add loading states and error handling for API calls
-5. ✅ Create Docker configuration for frontend service
+1. Completed Set up React app with Vite build system
+2. Completed Create routing structure (Home, Upload, Results, About)
+3. Completed Implement basic upload interface with drag-and-drop
+4. Completed Add loading states and error handling for API calls
+5. Completed Create Docker configuration for frontend service
 
 **DevOps (Nikunj, Manas):**
-1. ✅ Create docker-compose.yml for multi-container setup
-2. ✅ Configure volume mounting for development hot-reload
-3. ✅ Set up environment variable management
-4. ✅ Document local development setup process
-5. ✅ Test cross-platform compatibility (Mac, Windows, Linux)
+1. Completed Create docker-compose.yml for multi-container setup
+2. Completed Configure volume mounting for development hot-reload
+3. Completed Set up environment variable management
+4. Completed Document local development setup process
+5. Completed Test cross-platform compatibility (Mac, Windows, Linux)
 
 ### Definition of Done for Sprint 1
 
@@ -318,51 +318,51 @@ The team maintained steady progress throughout Sprint 0, completing all planned 
 
 ## Sprint Retrospective
 
-### What Went Well ✅
+### What Went Well Completed
 
 1. **Fast Team Formation & Commitment**
-   - All 5 team members committed to the project by Day 1
-   - Diverse skill sets (ML/AI, backend, frontend, DevOps) well-distributed
-   - Strong enthusiasm and ownership from all members
+  - All 5 team members committed to the project by Day 1
+  - Diverse skill sets (ML/AI, backend, frontend, DevOps) well-distributed
+  - Strong enthusiasm and ownership from all members
 
 2. **Early Professor Approval**
-   - Received formal approval on first proposal submission (Day 5)
-   - Professor Kshitij provided clear, actionable feedback
-   - Avoided major scope changes later in the sprint
+  - Received formal approval on first proposal submission (Day 5)
+  - Professor Kshitij provided clear, actionable feedback
+  - Avoided major scope changes later in the sprint
 
 3. **Clear Research Focus**
-   - Defined specific, measurable research question
-   - Selected appropriate dataset (CIFAKE with 120K images)
-   - Established concrete evaluation metrics (Accuracy, Precision, Recall, F1)
+  - Defined specific, measurable research question
+  - Selected appropriate dataset (CIFAKE with 120K images)
+  - Established concrete evaluation metrics (Accuracy, Precision, Recall, F1)
 
 4. **Technology Stack Consensus**
-   - Team agreement on modern, industry-standard technologies
-   - Balanced academic requirements with practical learning goals
-   - Documented clear rationale for each technology choice
+  - Team agreement on modern, industry-standard technologies
+  - Balanced academic requirements with practical learning goals
+  - Documented clear rationale for each technology choice
 
-### What Could Be Improved ⚠️
+### What Could Be Improved Warning:
 
 1. **Earlier Professor Engagement**
-   - Waited until Day 7 for professor meeting
-   - Could have validated approach during initial team formation
-   - **Impact:** Minor delay in starting infrastructure work
+  - Waited until Day 7 for professor meeting
+  - Could have validated approach during initial team formation
+  - **Impact:** Minor delay in starting infrastructure work
 
 2. **Initial Timeline Planning**
-   - First timeline estimate was overly optimistic (8 days instead of 15)
-   - Didn't account for coordination overhead with 5 team members
-   - Sprint 1 planning will be more realistic
+  - First timeline estimate was overly optimistic (8 days instead of 15)
+  - Didn't account for coordination overhead with 5 team members
+  - Sprint 1 planning will be more realistic
 
 3. **Role Definition Clarity**
-   - Initial role assignments were broad and overlapping
-   - Took until Day 7 to finalize specific responsibilities
-   - Led to some uncertainty about task ownership
+  - Initial role assignments were broad and overlapping
+  - Took until Day 7 to finalize specific responsibilities
+  - Led to some uncertainty about task ownership
 
 4. **Documentation Approach**
-   - Wiki documentation saved until end of sprint
-   - Created rush to complete on Day 12
-   - Should have documented continuously throughout sprint
+  - Wiki documentation saved until end of sprint
+  - Created rush to complete on Day 12
+  - Should have documented continuously throughout sprint
 
-### Action Items for Next Sprint 🎯
+### Action Items for Next Sprint 
 
 **Process Improvements:**
 - [ ] Schedule weekly team sync meetings (Tuesdays 6:00 PM EST, fixed time)
@@ -389,12 +389,12 @@ The team maintained steady progress throughout Sprint 0, completing all planned 
 Sprint 0 successfully established a solid foundation for the TrueSight project. The team demonstrated strong collaboration, completing all planned objectives **3 days ahead of schedule** with 100% task completion rate. 
 
 **Key Achievements:**
-- ✅ Formed a diverse 5-member team with complementary skills
-- ✅ Secured professor approval on first submission
-- ✅ Defined clear, measurable research question with concrete evaluation metrics
-- ✅ Selected modern technology stack (Python 3.13, FastAPI, React 18, OpenCLIP)
-- ✅ Established comprehensive project documentation and Wiki
-- ✅ Set up GitHub repository with proper structure and workflows
+- Formed a diverse 5-member team with complementary skills
+- Secured professor approval on first submission
+- Defined clear, measurable research question with concrete evaluation metrics
+- Selected modern technology stack (Python 3.13, FastAPI, React 18, OpenCLIP)
+- Established comprehensive project documentation and Wiki
+- Set up GitHub repository with proper structure and workflows
 
 The team is well-positioned to begin Sprint 1 with clear direction, defined roles, and established processes. Lessons learned from Sprint 0—particularly around earlier professor engagement and continuous documentation—will be applied to improve velocity and quality in upcoming sprints.
 
@@ -404,12 +404,12 @@ With infrastructure in place and scope clearly defined, Sprint 1 will focus on b
 
 ## Quick Links
 
-📊 **[View Burndown Charts](./Sprint-Burndown-Charts.md)** - Sprint 0 progress visualization  
-🏠 **[Return to Home](./Home.md)** - Main Wiki page  
-👥 **[Team Members](./Home.md#team-members)** - Meet the TrueSight team  
-📚 **[Technology Stack](./Home.md#technology-stack)** - Technologies used  
-🏗️ **[System Architecture](./Home.md#system-architecture)** - Architecture diagrams  
-🔬 **[Research Question](./Home.md#research-question)** - Project research focus
+**[View Burndown Charts](./Sprint-Burndown-Charts.md)** - Sprint 0 progress visualization  
+**[Return to Home](./Home.md)** - Main Wiki page  
+**[Team Members](./Home.md#team-members)** - Meet the TrueSight team  
+**[Technology Stack](./Home.md#technology-stack)** - Technologies used  
+**[System Architecture](./Home.md#system-architecture)** - Architecture diagrams  
+**[Research Question](./Home.md#research-question)** - Project research focus
 
 ---
 
