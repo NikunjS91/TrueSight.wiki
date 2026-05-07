@@ -4,39 +4,6 @@
 
 ---
 
-## Pending Assets
-
-The following items require external content and are tracked here as the single source of truth for what remains before final submission:
-
-| Item | Location in Wiki | Status |
-| --- | --- | --- |
-| Final MVP demonstration video (3–5 min walkthrough) | Home.md (around line 16) | Pending |
-| Sprint 2 demonstration video URL | Home.md (around line 316) | Pending |
-| Sprint 3 presentation video URL | Home.md (around line 323) | Pending |
-| Sprint 3 demonstration video URL | Home.md (around line 324) | Pending |
-| Deployed result-card screenshot (showing pHash, CLIP, hybrid score, verdict, tags) | Home.md (around line 20) | Pending |
-
-All other wiki content is finalized.
-
----
-
-## Final MVP — Delivered
-
-**Status:** Sprint 3 complete · 100% completion rate across all four sprints · 75 story points delivered (4 + 21 + 26 + 28 minus the Sprint 0 task-count) · 58 test cases passing
-
-| Resource | Link |
-| --- | --- |
-| Live Frontend (Vercel) | <https://frontend-lac-eight-77.vercel.app> |
-| Live Backend API (Render) | <https://truesight-backend-lw79.onrender.com/health> |
-| Interactive API Docs (Swagger) | <https://truesight-backend-lw79.onrender.com/docs> |
-| Final MVP Demo Video | TODO_FINAL_MVP_DEMO_URL <!-- TODO: Record a 3–5 min walkthrough showing register → analyze (exact match) → analyze (different) → history view --> |
-| Source Repository | <https://github.com/NikunjS91/TrueSight> |
-| Final Sprint Wiki | [Sprint 3 — Provenance, Auditability & Final MVP](https://github.com/NikunjS91/TrueSight/wiki/Sprint-3(Final-Sprint)) |
-
-> **TODO:** Add one screenshot of the deployed analysis-results card here, showing pHash sim, CLIP sim, hybrid score, verdict, and tags side-by-side. Commit the screenshot to `docs/images/screenshots/` in the main repo and reference via `raw.githubusercontent.com/...`.
-
----
-
 ## Problem Statement
 
 In 2026, AI-generated images are indistinguishable from real photographs. Tools like Midjourney, DALL-E, and Stable Diffusion can create photorealistic images in seconds, while sophisticated editing software enables seamless manipulation of authentic photos. This technological advancement has created a crisis in media authenticity across journalism, legal proceedings, scientific research, and social media.
@@ -304,7 +271,10 @@ reference via `https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/i
 | User Guide | [User-Guide](User-Guide) |
 |  API Documentation (Live) | <https://truesight-backend-lw79.onrender.com/docs> |
 | Deployment Manual | [TrueSight-Deployment-Manual.docx](docs/manuals/TrueSight-Deployment-Manual.docx) |
+| Capstone Research Paper | [CS_691_Computer_Science_Capstone_Research_Paper___Team_1.pdf](docs/papers/CS_691_Computer_Science_Capstone_Research_Paper___Team_1.pdf) |
+| Project Report | [TrueSight-Project-Report.pdf](docs/papers/TrueSight-Project-Report.pdf) |
 | Technical Paper | [TrueSight-Technical-Paper.pdf](docs/papers/TrueSight-Technical-Paper.pdf) |
+| Deployed Result Card Screenshot | [screenshots/image.png](screenshots/image.png) |
 | Team Working Agreement | [Team-Working-Agreement](Team-Working-Agreement) |
 
 ---
@@ -328,18 +298,17 @@ reference via `https://raw.githubusercontent.com/NikunjS91/TrueSight/main/docs/i
 - [View Presentation Slides on Canva](https://www.canva.com/design/DAHGASS2kEU/hxQzesJdpH6C6AZ0NoZYcQ/edit)
 - [Watch Sprint 2 Presentation Video](assets/sprint2/videos/sprint-2-presentation.mp4)
 - [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-2)
-<!-- TODO: Replace with the actual Sprint 2 demonstration video URL. The current link is a dupe of Sprint 1. -->
-- [Watch Sprint 2 Demonstration on YouTube](TODO_SPRINT2_DEMO_VIDEO_URL)
+- [Watch Sprint 2 Demonstration on YouTube](https://www.youtube.com/watch?v=hm0O3eyO1kk)
 
 ### Sprint 3 Presentation (Final Sprint)
 > Completed — Final MVP Delivered
 
 - [Sprint Status and Deliverables](https://github.com/NikunjS91/TrueSight/wiki/Sprint-3(Final-Sprint))
 - [View Presentation Slides on Canva](https://www.canva.com/design/DAHIwOTQtG8/dS74w2KpZEUh-_Ygp-aKMg/edit)
-- [Watch Sprint 3 Presentation Video on YouTube](TODO_SPRINT3_PRESENTATION_VIDEO_URL) <!-- TODO: Add Sprint 3 presentation video URL -->
-- [Watch Sprint 3 Demonstration on YouTube](TODO_SPRINT3_DEMO_VIDEO_URL) <!-- TODO: Add Sprint 3 demo video URL -->
+- [Watch Sprint 3 Demonstration & Final MVP Video on YouTube](https://www.youtube.com/watch?v=gpKBdczljIM)
 - [Live Frontend](https://frontend-lac-eight-77.vercel.app)
 - [Live Backend API](https://truesight-backend-lw79.onrender.com/health)
+- [Deployed Result Card Screenshot](screenshots/image.png)
 ---
 
 **Repository:** https://github.com/NikunjS91/TrueSight  
